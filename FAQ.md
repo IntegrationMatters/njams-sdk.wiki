@@ -4,7 +4,7 @@
 1. Datamasking is included in SDK and is configured via config file.
 2. Stop the client where you want to configure datamasking.
 3. Open the json file where the client stores its dynamic configuration (eg. Tracepoints). By default the file's name is "configuration.json".
-4. Add the maskings that you want to use as regex (regex as defined in java.util.regex.Pattern (SE 8)) in the "dataMasking" tag as a String array.
+4. Add the maskings that you want to use as regex (regex as defined in java.util.regex.Pattern (SE 8)) in the "dataMasking" tag as a String array:  
 ` "dataMasking" : [ "<requesturi>(\\p{Alpha}|/|\\p{Digit})*</requesturi>", "<requesturl>(\\p{Alpha}|/|\\p{Digit}|:|-)*</requesturl>" ]`
 
 ***
