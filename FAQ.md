@@ -1,6 +1,6 @@
 ### How can I use password encryption for configuration files?
 (Since njams-sdk-4.0.1)
-1. Call ``` java -jar njams-sdk-4.x.x.jar YOUR_PW ```
+1. Call ``` java -jar njams-sdk-4.x.x.jar YOUR_NOT_ENCODED_VALUE ```
 2. Something like ``` This is the encoded argument: '??0190029006d0048004c0055000c0017002d00090005006a004d007100b500bd' (without '') for 'foo'. ``` will appear if the encoding was successful, otherwise ``` The argument: 'foo' could not be encoded correctly. ``` will appear.
 ***
 **Attention**
