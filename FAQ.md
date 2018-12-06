@@ -1,4 +1,13 @@
 ### How can I use password encryption for configuration files?
+(Since njams-sdk-4.0.1)
+1. Call ``` java -jar njams-sdk-4.x.x.jar YOUR_PW ```
+2. Something like ``` This is the encoded argument: '??0190029006d0048004c0055000c0017002d00090005006a004d007100b500bd' (without '') for 'foo'. ``` will appear if the encoding was successful, otherwise ``` The argument: 'foo' could not be encoded correctly. ``` will appear.
+***
+**Attention**
+
+Don't prepend '??' on the value you want to encode! This is used to determine which property is encoded. 
+***
+3. Go to the config file and replace the corresponding value with the encoded value. The SDK will decode it when needed.
 
 ### How can I use Datamasking Feature?
 1. Datamasking is included in SDK and is configured via config file.
