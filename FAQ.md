@@ -13,11 +13,11 @@
 If the client hasn't been started yet or there were no dynamic changes from the server side like switching on tracing, there is no configuration file yet. You can create one with the following content:
 
 `
-    { . 
+    {  
       "logMode" : "COMPLETE",  
       "processes" : { },  
       "dataMasking" : [ ],  
-      "recording" : true . 
-    } . 
+      "recording" : true  
+    }   
 `
 ***
