@@ -7,12 +7,15 @@
 4. Add the maskings that you want to use as regex (regex as defined in java.util.regex.Pattern (SE 8)) in the "dataMasking" tag as a String array.
 ` "dataMasking" : [ "<requesturi>(\\p{Alpha}|/|\\p{Digit})*</requesturi>", "<requesturl>(\\p{Alpha}|/|\\p{Digit}|:|-)*</requesturl>" ]`
 
-**** Attention
+***
+**Attention**
+
 If the client hasn't been started yet or there were no dynamic changes from the server side like switching on tracing, there is no configuration file yet. You can create one with the following content:
+
 `{
   "logMode" : "COMPLETE",
   "processes" : { },
   "dataMasking" : [ ],
   "recording" : true
 }`
-
+***``
