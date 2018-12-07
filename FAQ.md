@@ -12,7 +12,6 @@
     will appear.
 ***
 **Attention**
-
 Don't prepend '??' on the value you want to encode! This is used to determine which property is encoded. 
 ***
 3. Go to the config file and replace the corresponding value with the encoded value. The SDK will decode it when needed.
@@ -26,9 +25,7 @@ Don't prepend '??' on the value you want to encode! This is used to determine wh
 
 ***
 **Attention**
-
 If the client hasn't been started yet or there were no dynamic changes from the server side like switching on tracing, there is no configuration file yet. You can create one with the following content:
-
 ```
     {  
       "logMode" : "COMPLETE",  
