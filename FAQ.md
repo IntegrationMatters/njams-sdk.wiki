@@ -5,7 +5,7 @@ If you don't want to use the default ProcessModelLayouter (SimpleProcessModelLay
 
 2. (Since njams-sdk-4.0.3) Use the NoopLayouter that does nothing. You can set the x and y coordinates and the width and height of every ActivityModel by your own.
 
-Either way you have to set a new object of the preferred layouter to njams with the method setProcessModelLayouter(layouter);
+Either way you have to set a new object of the preferred layouter to njams with the method "setProcessModelLayouter(preferredLayouter)". 
 ### How can I use password encoding for configuration files?
 (Since njams-sdk-4.0.1)
 1. Call ``` java -jar njams-sdk-4.x.x.jar YOUR_NOT_ENCODED_VALUE ```
