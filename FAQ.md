@@ -1,7 +1,7 @@
 ### How can I use another ProcessModelLayouter? ###
 (Since njams-sdk-4.0.0)
 If you don't want to use the default ProcessModelLayouter (SimpleProcessModelLayouter), you can either:
-1. ## Write your own layouter by implementing the interface com.im.njams.sdk.model.layout.ProcessModelLayouter
+1. # Write your own layouter by implementing the interface com.im.njams.sdk.model.layout.ProcessModelLayouter
 or
 2. (Since njams-sdk-4.0.3) Use the NoopLayouter that does nothing. You can set the x and y coordinates and the width and height of every ActivityModel by your own.
 
