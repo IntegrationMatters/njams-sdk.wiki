@@ -1,4 +1,4 @@
-### How can I use another ProcessModelLayouter? ###
+### How can I use a custom ProcessModelLayouter? ###
 (Since njams-sdk-4.0.0)
 If you don't want to use the default ProcessModelLayouter (SimpleProcessModelLayouter), you can either:
 1. Write your own layouter by implementing the interface com.im.njams.sdk.model.layout.ProcessModelLayouter. The method "layout(ProcessModel processModel)" needs to be overriden. 
