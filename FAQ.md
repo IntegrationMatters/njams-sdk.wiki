@@ -26,7 +26,7 @@ Don't prepend '??' on the value you want to encode! This is used to determine wh
 
 # How can I use Datamasking feature and which values are masked by that?
 ## Which values are masked?
-###(Since SDK 4.0.4)
+###(Since SDK 4.0.4) ###
 The Datamasking works for the following values:
 * TraceInput
 * TraceOutput
