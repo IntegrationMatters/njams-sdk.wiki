@@ -1,4 +1,4 @@
-### How can I use a custom ProcessModelLayouter? ###
+# How can I use a custom ProcessModelLayouter?
 (Since njams-sdk-4.0.0)
 If you don't want to use the default ProcessModelLayouter (SimpleProcessModelLayouter), you can either:
 1. Write your own layouter by implementing the interface com.im.njams.sdk.model.layout.ProcessModelLayouter. The method "layout(ProcessModel processModel)" needs to be overriden. 
@@ -6,7 +6,7 @@ If you don't want to use the default ProcessModelLayouter (SimpleProcessModelLay
 2. (Since njams-sdk-4.0.3) Use the NoopLayouter that does nothing. You can set the x and y coordinates and the width and height of every ActivityModel by your own.
 
 Either way you have to set a new object of the preferred layouter to njams with the method "setProcessModelLayouter(preferredLayouter)". 
-### How can I use password encoding for configuration files?
+# How can I use password encoding for configuration files?
 (Since njams-sdk-4.0.1)
 1. Call ``` java -jar njams-sdk-4.x.x.jar YOUR_NOT_ENCODED_VALUE ```
 2. Something like 
@@ -24,7 +24,12 @@ Don't prepend '??' on the value you want to encode! This is used to determine wh
 ***
 3. Go to the config file and replace the corresponding value with the encoded value. The SDK will decode it when needed.
 
-### How can I use Datamasking Feature?
+# How can I use Datamasking feature and which values are masked by that?
+## Which values aare masked?
+(Since SDK 4.0.0)
+The Datamasking feature only works for tracedata.
+(Since SDK 4.0.4)
+## How can I use Datamasking?
 1. Datamasking is included in SDK and is configured via config file.
 2. Stop the client where you want to configure datamasking.
 3. Open the json file where the client stores its dynamic configuration (eg. Tracepoints). By default the file's name is "configuration.json". You can change the default name and destination of the configuration.json by handing over a property to the client with key: "njams.sdk.configuration.file.file" and value: `YOURPATH/YOURFILENAME.json`.
