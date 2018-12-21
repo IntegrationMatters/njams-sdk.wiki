@@ -41,7 +41,9 @@ The Datamasking works for the following values:
 * All other attributes
 
 ### Since njams4-sdk-4.0.0 ###
-The Datamasking feature only works for tracedata.
+The Datamasking works for the following values:
+* TraceInput
+* TraceOutput
 ## How can I use Datamasking? ##
 1. Datamasking is included in SDK and is configured via config file.
 2. Stop the client where you want to configure datamasking.
