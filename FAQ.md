@@ -25,10 +25,25 @@ Don't prepend '??' on the value you want to encode! This is used to determine wh
 3. Go to the config file and replace the corresponding value with the encoded value. The SDK will decode it when needed.
 
 # How can I use Datamasking feature and which values are masked by that?
-## Which values aare masked?
+## Which values are masked?
+(Since SDK 4.0.4)
+The Datamasking works for the following values:
+* TraceInput
+* TraceOutput
+* EventMessage
+* EventCode
+* EventPayload
+* EventStackTrace
+* StartData
+* CorrelationLogId
+* ExternalLogId
+* BusinessObject
+* ParentLogId
+* BusinessService
+* All other attributes
+
 (Since SDK 4.0.0)
 The Datamasking feature only works for tracedata.
-(Since SDK 4.0.4)
 ## How can I use Datamasking?
 1. Datamasking is included in SDK and is configured via config file.
 2. Stop the client where you want to configure datamasking.
