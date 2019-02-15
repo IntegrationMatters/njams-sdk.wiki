@@ -48,7 +48,7 @@ If you call loadSettings(), the System.getProperties() properties will be used a
 ## Which settings can I set? ##
 ### Since njams4-sdk-4.0.5 ###
 For the Cloud Communication:
--njams.sdk.communication.cloud.maxPayloadBytes=YOUR-MAXPAYLOAD-BYTES (Default is 10485760)
+- njams.sdk.communication.cloud.maxPayloadBytes=YOUR-MAXPAYLOAD-BYTES (Default is 10485760)
 
 This properties default is the upper cap of the json message filesize.
  
