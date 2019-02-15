@@ -16,7 +16,9 @@ and call configure(**fileProps**), or you can just create the FileSettingsObject
 "config.json".
 
 After that, you can call loadSettings() to get an Settings object with the read properties.
+
 2. MemorySettingsProvider
+Hi
 3. PropertiesFileSettingsProvider
 4. SystemPropertiesSettingsProvider
 ## Which settings can I set? ##
