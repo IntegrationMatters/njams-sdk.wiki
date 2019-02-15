@@ -46,7 +46,16 @@ If you call configure(**fileProps**), nothing happens.
 If you call loadSettings(), the System.getProperties() properties will be used as properties for the Settings object.
 
 ## Which settings can I set? ##
-There are 
+### Since njams4-sdk-4.0.5 ###
+For the Cloud Communication:
+-njams.sdk.communication.cloud.maxPayloadBytes=YOUR-MAXPAYLOAD-BYTES (Default is 10485760)
+
+This properties default is the upper cap of the json message filesize.
+ 
+### Since njams4-sdk-4.0.4 ###
+
+### Since njams4-sdk-4.0.0 ###
+
 
 # How can I use a custom ProcessModelLayouter? #
 If you don't want to use the default ProcessModelLayouter (SimpleProcessModelLayouter), you can do this:
