@@ -53,6 +53,14 @@ For the Cloud Communication:
 This properties default is the upper cap of the json message filesize.
  
 ### Since njams4-sdk-4.0.4 ###
+For the optional parameters:
+- njams.client.sdk.minqueuelength=YOUR-MINIMUM-QUEUELENGTH (Default is 1)
+
+This properties default is 1 sender thread as core thread (that means it can't be closed even if its idle time has been exceeded) that can send project and log messages to the server.
+
+- njams.client.sdk.senderthreadidletime=YOUR-SENDER-THREAD-IDLE-TIME (Default is 10000)(in ms)
+
+This properties default is 10000 (ms) that means that idle sender threads that haven't send any message in the last 10 seconds and are not core threads will be removed.
 
 ### Since njams4-sdk-4.0.0 ###
 
