@@ -33,8 +33,10 @@ loading parent properties via key! (Explained in the "Which settings can I set" 
 You either have to create a Properties object **fileProps**, with one property:
  - njams.sdk.settings.properties.file=**PATH_OF_THE_PROPERTIES_FILE**
 
-and call configure(**fileProps**), or you can don't call configure at all, a File object with the name
-"config.properties" has been created on initialisation.
+and call configure(**fileProps**), or you don't call configure at all, a File object with the name
+"config.properties" has been created on initialisation, or you call setFile(File **YOUR_FILE**) to set your properties file to be read from.
+
+When you call loadSettings() the properties file will be read, and all its parent files aswell. If the child has any properties that the ancestors have aswell, they will be overridden by the child's property (only in the Settings object, not in the real file!).
 
 ### SystemPropertiesSettingsProvider ###
 **NAME_OF_THE_SETTINGSPROVIDER** = "systemProperties"
@@ -45,6 +47,7 @@ If you call loadSettings(), the System.getProperties() properties will be used a
 
 ## Which settings can I set? ##
 There are 
+
 # How can I use a custom ProcessModelLayouter? #
 If you don't want to use the default ProcessModelLayouter (SimpleProcessModelLayouter), you can do this:
 ### Since njams4-sdk-4.0.3 ### 
