@@ -1,3 +1,13 @@
+# How can I provide settings to njams? #
+## Which providers are there? ##
+### Since njams4-sdk-4.0.0 ###
+There are 4 types of settings providers (You can write your own aswell, with the SettingsProvider interface)
+1. FileSettingsProvider
+2. MemorySettingsProvider
+3. PropertiesFileSettingsProvider
+4. SystemPropertiesSettingsProvider
+## Which settings can I set? ##
+There are 
 # How can I use a custom ProcessModelLayouter? #
 If you don't want to use the default ProcessModelLayouter (SimpleProcessModelLayouter), you can do this:
 ### Since njams4-sdk-4.0.3 ### 
