@@ -6,7 +6,7 @@ To determine for your njams which settings provider to use, you have to create a
 After that you call the SettingsProviderFactory.getSettingsProvider(**props**) to get a provider object.
 ## Which providers are there? ##
 There are 4 types of settings providers (You can write your own aswell, with the SettingsProvider interface)
-1. FileSettingsProvider
+### FileSettingsProvider ###
 **NAME_OF_THE_SETTINGSPROVIDER** = "file"
 This provider reads .json files. For the provider to know where the file is, you either have to create a Properties object
 **fileProps**, with one property:
