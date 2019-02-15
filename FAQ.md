@@ -8,6 +8,7 @@ After that you call the SettingsProviderFactory.getSettingsProvider(**props**) t
 There are 4 types of settings providers (You can write your own aswell, with the SettingsProvider interface)
 ### FileSettingsProvider ###
 **NAME_OF_THE_SETTINGSPROVIDER** = "file"
+
 This provider reads .json files. For the provider to know where the file is, you either have to create a Properties object
 **fileProps**, with one property:
  - njams.sdk.settings.file=**PATH_OF_THE_JSON_FILE**
@@ -17,10 +18,31 @@ and call configure(**fileProps**), or you can just create the FileSettingsObject
 
 After that, you can call loadSettings() to get an Settings object with the read properties.
 
-2. MemorySettingsProvider
-Hi
-3. PropertiesFileSettingsProvider
-4. SystemPropertiesSettingsProvider
+### MemorySettingsProvider ###
+**NAME_OF_THE_SETTINGSPROVIDER** = "memory"
+
+This provider holds the properties just in memory.
+When you call configure(**fileProps**), they will be safed in the MemorySettingsProvider as settings. If you call loadSettings() afterwards, you will get them back as a Settings object.
+
+### PropertiesFileSettingsProvider ###
+**NAME_OF_THE_SETTINGSPROVIDER** = "propertiesFile"
+
+This provider loads and saves settings to a specified file in common Properties format. It also allows recursively 
+loading parent properties via key! (Explained in the "Which settings can I set" section)
+
+You either have to create a Properties object **fileProps**, with one property:
+ - njams.sdk.settings.properties.file=**PATH_OF_THE_PROPERTIES_FILE**
+
+and call configure(**fileProps**), or you can don't call configure at all, a File object with the name
+"config.properties" has been created on initialisation.
+
+### SystemPropertiesSettingsProvider ###
+**NAME_OF_THE_SETTINGSPROVIDER** = "systemProperties"
+
+This provider uses Java properties for the settings.
+If you call configure(**fileProps**), nothing happens.
+If you call loadSettings(), the System.getProperties() properties will be used as properties for the Settings object.
+
 ## Which settings can I set? ##
 There are 
 # How can I use a custom ProcessModelLayouter? #
