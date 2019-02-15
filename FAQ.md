@@ -1,8 +1,11 @@
 # How can I provide settings to njams? #
 ## Which providers are there? ##
 ### Since njams4-sdk-4.0.0 ###
+To determine for your njams which settings provider to use, you have to create a Properties object, with one property:
+- njams.sdk.settings.provider=NAME_OF_THE_SETTINGSPROVIDER
 There are 4 types of settings providers (You can write your own aswell, with the SettingsProvider interface)
 1. FileSettingsProvider
+
 2. MemorySettingsProvider
 3. PropertiesFileSettingsProvider
 4. SystemPropertiesSettingsProvider
