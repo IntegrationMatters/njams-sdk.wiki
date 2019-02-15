@@ -10,7 +10,7 @@ There are 4 types of settings providers (You can write your own aswell, with the
 **NAME_OF_THE_SETTINGSPROVIDER** = "file"
 This provider reads .json files. For the provider to know where the file is, you either have to create a Properties object
 **fileProps**, with one property:
-- njams.sdk.settings.file=**PATH_OF_THE_JSON_FILE**
+-- njams.sdk.settings.file=**PATH_OF_THE_JSON_FILE**
 
 and call configure(**fileProps**), or you can just create the FileSettingsObject, it creates a File object for the name
 "config.json".
