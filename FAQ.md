@@ -1,13 +1,21 @@
 # How can I provide settings to njams? #
 ### Since njams4-sdk-4.0.0 ###
 To determine for your njams which settings provider to use, you have to create a Properties object **props**, with one property:
-- njams.sdk.settings.provider=NAME_OF_THE_SETTINGSPROVIDER
+- njams.sdk.settings.provider=**NAME_OF_THE_SETTINGSPROVIDER**
 
 After that you call the SettingsProviderFactory.getSettingsProvider(**props**) to get a provider object.
 ## Which providers are there? ##
 There are 4 types of settings providers (You can write your own aswell, with the SettingsProvider interface)
 1. FileSettingsProvider
+**NAME_OF_THE_SETTINGSPROVIDER** = "file"
+This provider reads .json files. For the provider to know where the file is, you either have to create a Properties object
+**fileProps**, with one property:
+- njams.sdk.settings.file=**PATH_OF_THE_JSON_FILE**
 
+and call configure(**fileProps**), or you can just create the FileSettingsObject, it creates a File object for the name
+"config.json".
+
+After that, you can call loadSettings() to get an Settings object with the read properties.
 2. MemorySettingsProvider
 3. PropertiesFileSettingsProvider
 4. SystemPropertiesSettingsProvider
