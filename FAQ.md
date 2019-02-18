@@ -108,7 +108,7 @@ This is the port where the receiver listens to.
 
 - **pref**.sender.urlport=YOUR-URL-PORT
 
-This is the port where the sender sends messages to.
+This is the port where the senders send messages to.
 
 - **pref**.sender.username=YOUR-USERNAME
 
