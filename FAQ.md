@@ -47,13 +47,13 @@ If you call loadSettings(), the System.getProperties() properties will be used a
 
 ## Which settings can I set? ##
 ### Since njams4-sdk-4.0.5 ###
-**For cloud communication:**
+### For cloud communication: ###
 - njams.sdk.communication.cloud.maxPayloadBytes=YOUR-MAXPAYLOAD-BYTES (Default is 10485760)
 
 This properties default is the upper cap of the json message filesize.
  
 ### Since njams4-sdk-4.0.4 ###
-**For optional parameters:**
+### For optional parameters: ###
 - njams.client.sdk.minqueuelength=YOUR-MINIMUM-QUEUELENGTH (Default is 1)
 
 This properties default is 1 sender thread as core thread (that means it can't be closed even if its idle time has been exceeded) that can send project and log messages to the server.
@@ -63,36 +63,66 @@ This properties default is 1 sender thread as core thread (that means it can't b
 This properties default is 10000 (ms) that means that idle sender threads that haven't send any message in the last 10 seconds and are not core threads will be removed.
 
 ### Since njams4-sdk-4.0.0 ###
-**For Communication:**
+### For Communication: ###
 - njams.sdk.communication=JMS|HTTP|HTTPS|CLOUD|YOUR-OWN-COMMUNICATION
 
 This properties must be set for choosing between the communication types. For each of the previous types you have to use matching set of more properties:
 
-For JMS (In General)
+### For JMS ###
 
 - njams.sdk.communication.jms := **pref** is always the prefix of the properties key. This as to be prepended on each properties left- hand side if the properties should be handed over to an initial context factory.
 
-For JMS (EMS&trade; by Tibco):
+- **pref**.java.naming.factory.initial=FULLY_QUALIFIED_NAME_OF_INITIALCONTEXTFACTORY
+
+This is used to know for the classloader which InitialContextFactory to load.
+
+- **pref**.java.naming.security.principal=JNDI-USERNAME
+
+This is the username for JNDI
+
+- **pref**.java.naming.security.credentials=JNDI-PASSWORD
+
+This is the password for JNDI
+
+- **pref**.java.naming.provider.url=PROVIDER_URL
+
+This is the provider url where the JMS provider is installed.
+
+### Template for JMS (EMS&trade; by Tibco): ###
 
 **Necessary**
 
+- njams.sdk.communication=JMS
 - **pref**.java.naming.factory.initial=com.tibco.tibjms.naming.TibjmsInitialContextFactory
-- **pref**.java.naming.security.principal=JNDI-USERNAME
-- **pref**.java.naming.security.credentials=JNDI-PASSWORD
-- **pref**.java.naming.provider.url=PROVIDER_URL
+- **pref**.java.naming.security.principal=foo
+- **pref**.java.naming.security.credentials=bar
+- **pref**.java.naming.provider.url=tibjmsnaming://vslems01:7222
+
 - **pref**.connectionFactory=ConnectionFactory
-- **pref**.username=JMS-USERNAME
-- **pref**.password=JMS-PASSWORD
-- **pref**.destination=YOUR-DESTINATION
+
+This is for determining which ConnectionFactory to use, in this case its the interface "ConnectionFactory"
+
+- **pref**.username=foo
+
+This is the username for JMS
+
+- **pref**.password=bar
+
+This is the password for JMS
+
+- **pref**.destination=ems.for.njams
+
+This is the prefix of the event, command and error queue, and the commands topic.
 
 **Optional**
 
-- **pref**.destination.commands=YOUR-OTHER-TOPIC
+- **pref**.destination.commands=ems.for.other.njams
 
+This is the prefix of the commands topic, if it should differ the one that is set in **pref**.destination.
 
-For HTTP/HTTPS:
+### For HTTP/HTTPS: ###
 
-For Cloud:
+### For Cloud: ###
 
 For YOUR-OWN-COMMUNICATION:
 
