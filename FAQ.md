@@ -46,11 +46,6 @@ If you call configure(**fileProps**), nothing happens.
 If you call loadSettings(), the System.getProperties() properties will be used as properties for the Settings object.
 
 ## Which settings can I set? ##
-### Since njams4-sdk-4.0.5 ###
-### For cloud communication: ###
-- njams.sdk.communication.cloud.maxPayloadBytes=YOUR-MAXPAYLOAD-BYTES (Default is 10485760)
-
-This properties default is the upper cap of the json message filesize.
  
 ### Since njams4-sdk-4.0.4 ###
 ### For optional parameters: ###
@@ -70,7 +65,7 @@ This properties must be set for choosing between the communication types. For ea
 
 ### For JMS ###
 
-- njams.sdk.communication.jms := **pref** is always the prefix of the properties key. This as to be prepended on each properties left- hand side if the properties should be handed over to an initial context factory.
+- njams.sdk.communication.jms := **pref** is always the prefix of the properties key for jms properties. This has to be prepended on each properties left- hand side if the properties should be handed over to an initial context factory.
 
 - **pref**.java.naming.factory.initial=FULLY_QUALIFIED_NAME_OF_INITIALCONTEXTFACTORY
 
@@ -118,17 +113,45 @@ This is the prefix of the event, command and error queue, and the commands topic
 
 - **pref**.destination.commands=ems.for.other.njams
 
-This is the prefix of the commands topic, if it should differ the one that is set in **pref**.destination.
+This is the prefix of the commands topic, if it is different to the one that is set in **pref**.destination.
 
 ### For HTTP/HTTPS: ###
 
+- njams.sdk.communication.http := **pref** is always the prefix of the properties key for jms properties. This as to be prepended on each properties left- hand side if the properties should be handed over to an initial context factory.
+
 ### For Cloud: ###
 
-For YOUR-OWN-COMMUNICATION:
+- njams.sdk.communication.cloud := **pref** is always the prefix of the properties key for jms properties. This has to be prepended on each properties left- hand side if the properties should be handed over to an initial context factory.
 
-**For configuration:**
+- **pref**.endpoint=YOUR-ENDPOINT
 
-**For settings:**
+This is the ingest point of the cloud instance.
+
+- **pref**.apikey=YOUR-APIKEY
+
+This is the path to the api.key file.
+
+- **pref**.client.instanceId=YOUR-INSTANCEID
+
+This is the name of the njams cloud instance.
+
+- **pref**.client.certificate=YOUR-CERTIFICATE
+
+This is the path to the certificate.pem file.
+
+- **pref**.client.privatekey=YOUR-PRIVATEKEY
+
+This is the path to the private.pem.key file.
+
+### Since njams4-sdk-4.0.5 ###
+
+- **pref**.maxPayloadBytes=YOUR-MAXPAYLOAD-BYTES (Default is 10485760)
+
+This properties default is the upper cap of the json message filesize.
+
+### For configuration: ###
+
+### For settings: ###
 
 # How can I use a custom ProcessModelLayouter? #
 If you don't want to use the default ProcessModelLayouter (SimpleProcessModelLayouter), you can do this:
