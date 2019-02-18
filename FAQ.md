@@ -46,26 +46,20 @@ If you call configure(**fileProps**), nothing happens.
 If you call loadSettings(), the System.getProperties() properties will be used as properties for the Settings object.
 
 ## Which settings can I set? ##
- 
-### Since njams4-sdk-4.0.4 ###
-### For optional parameters: ###
-- njams.client.sdk.minqueuelength=YOUR-MINIMUM-QUEUELENGTH (Default is 1)
-
-This properties default is 1 sender thread as core thread (that means it can't be closed even if its idle time has been exceeded) that can send project and log messages to the server.
-
-- njams.client.sdk.senderthreadidletime=YOUR-SENDER-THREAD-IDLE-TIME (Default is 10000)(in ms)
-
-This properties default is 10000 (ms) that means that idle sender threads that haven't send any message in the last 10 seconds and are not core threads will be removed.
 
 ### Since njams4-sdk-4.0.0 ###
 ### For Communication: ###
 - njams.sdk.communication=JMS|HTTP|HTTPS|CLOUD|YOUR-OWN-COMMUNICATION
 
-This properties must be set for choosing between the communication types. For each of the previous types you have to use matching set of more properties:
+This property must be set for choosing between the communication types. For each of the previous types you have to use matching set of more properties:
 
 ### For JMS ###
 
 - njams.sdk.communication.jms := **pref** is always the prefix of the properties key for jms properties. This has to be prepended on each properties left- hand side if the properties should be handed over to an initial context factory.
+
+### Example for JMS (EMS&trade; by Tibco): ###
+
+- njams.sdk.communication=JMS
 
 - **pref**.java.naming.factory.initial=FULLY_QUALIFIED_NAME_OF_INITIALCONTEXTFACTORY
 
@@ -82,16 +76,6 @@ This is the password for JNDI
 - **pref**.java.naming.provider.url=PROVIDER_URL
 
 This is the provider url where the JMS provider is installed.
-
-### Template for JMS (EMS&trade; by Tibco): ###
-
-**Necessary**
-
-- njams.sdk.communication=JMS
-- **pref**.java.naming.factory.initial=com.tibco.tibjms.naming.TibjmsInitialContextFactory
-- **pref**.java.naming.security.principal=foo
-- **pref**.java.naming.security.credentials=bar
-- **pref**.java.naming.provider.url=tibjmsnaming://vslems01:7222
 
 - **pref**.connectionFactory=ConnectionFactory
 
@@ -117,11 +101,27 @@ This is the prefix of the commands topic, if it is different to the one that is 
 
 ### For HTTP/HTTPS: ###
 
-- njams.sdk.communication.http := **pref** is always the prefix of the properties key for jms properties. This as to be prepended on each properties left- hand side if the properties should be handed over to an initial context factory.
+- njams.sdk.communication.http := **pref** is always the prefix of the properties key for http properties. This has to be prepended on each properties left- hand side if the properties should be handed over to an initial context factory.
+
+- **pref**.receiver.port=YOUR-RECEIVER-PORT
+
+This is the port where the receiver listens to.
+
+- **pref**.sender.urlport=YOUR-URL-PORT
+
+This is the port where the sender send messages to.
+
+- **pref**.sender.username=YOUR-USERNAME
+
+This is the username for http/s
+
+- **pref**.sender.password=YOUR-PASSWORD
+
+This is the password for http/s
 
 ### For Cloud: ###
 
-- njams.sdk.communication.cloud := **pref** is always the prefix of the properties key for jms properties. This has to be prepended on each properties left- hand side if the properties should be handed over to an initial context factory.
+- njams.sdk.communication.cloud := **pref** is always the prefix of the properties key for cloud properties. This has to be prepended on each properties left- hand side if the properties should be handed over to an initial context factory.
 
 - **pref**.endpoint=YOUR-ENDPOINT
 
@@ -151,7 +151,51 @@ This properties default is the upper cap of the json message filesize.
 
 ### For configuration: ###
 
+- njams.sdk.configuration.provider=file|memory (Default is file)
+
+This property is for choosing between saving tracepoints, extract, etc. in memory or in a file.
+
 ### For settings: ###
+
+- njams.sdk.settings.properties.parent=**PATH-TO-YOUR-PARENT**
+
+This property holds the path to the parent properties file.
+
+- njams.sdk.settings.properties.parentKey=**YOUR-KEY** (default is njams.sdk.settings.properties.parent)
+
+This property overrides njams.sdk.settings.properties.parent with **YOUR-KEY**. That means that the property:
+
+- **YOUR-KEY=PATH-TO-YOUR-ACTUAL-PARENT** 
+
+would be used instead of **PATH-TO-YOUR-PARENT**.
+
+### For optional parameters: ###
+
+- njams.client.sdk.flushsize=YOUR-FLUSHSIZE (Default is 5242880 (in bytes))
+
+This property is a flush criterium with a default of 5mb. If the flush size of the logmessage exceedes this threshold, the message will be flushed.
+
+- njams.client.sdk.flush_interval=YOUR-FLUSH-INTERVAL(Default is 30 (in seconds))
+
+This property is a flush criterium with a default of 30s. If no logmessage has been sent in the last 30 seconds, the logmessage will be flushed now.
+
+- njams.client.sdk.discardpolicy=none|onconnectionloss|discard (Default is none)
+
+This property decides what to do with a logmessage that couldn't be delivered (because of connection loss, full queue, etc.) 
+
+- njams.client.sdk.maxqueuelength=YOUR-MAX-QUEUE-LENGTH(Default is 8)
+
+This property's default is 8 sender threads as maximum threads that can be used. This means if there are more messages to handle than there are sender threads at the moment and the threshold hasn't exceeded, a new thread will be started. If the thread isn't in use for (look below njams.client.sdk.senderthreadidletime), the thread will be removed.
+
+### Since njams4-sdk-4.0.4 ###
+
+- njams.client.sdk.minqueuelength=YOUR-MINIMUM-QUEUELENGTH (Default is 1)
+
+This property's default is 1 sender thread as core thread (that means it can't be closed even if its idle time has been exceeded) that can send project and log messages to the server.
+
+- njams.client.sdk.senderthreadidletime=YOUR-SENDER-THREAD-IDLE-TIME (Default is 10000)(in ms)
+
+This property's default is 10000 (ms) that means that idle sender threads that haven't send any message in the last 10 seconds and are not core threads will be removed.
 
 # How can I use a custom ProcessModelLayouter? #
 If you don't want to use the default ProcessModelLayouter (SimpleProcessModelLayouter), you can do this:
