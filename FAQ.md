@@ -55,25 +55,24 @@ This property must be set for choosing between the communication types. For each
 
 ### For JMS ###
 
-- njams.sdk.communication.jms := **pref** is always the prefix of the properties key for jms properties. This has to be prepended on each properties left- hand side if the properties should be handed over to an initial context factory.
+- njams.sdk.communication.jms := **pref** is always the prefix of the properties key for jms properties. This has to be prepended on each properties left-hand side if the properties should be handed over to an initial context factory.
 
 ### Example for JMS (EMS&trade; by Tibco): ###
 
 - njams.sdk.communication=JMS
 
-- **pref**.java.naming.factory.initial=FULLY_QUALIFIED_NAME_OF_INITIALCONTEXTFACTORY
+- **pref**.java.naming.factory.initial=com.tibco.tibjms.naming.TibjmsInitialContextFactory
 
 This is used to know for the classloader which InitialContextFactory to load.
 
-- **pref**.java.naming.security.principal=JNDI-USERNAME
-
+- **pref**.java.naming.security.principal=foo
 This is the username for JNDI
 
-- **pref**.java.naming.security.credentials=JNDI-PASSWORD
+- **pref**.java.naming.security.credentials=bar
 
 This is the password for JNDI
 
-- **pref**.java.naming.provider.url=PROVIDER_URL
+- **pref**.java.naming.provider.url=tibjmsnaming://foobarDest01:7222
 
 This is the provider url where the JMS provider is installed.
 
@@ -95,7 +94,7 @@ This is the prefix of the event, command and error queue, and the commands topic
 
 **Optional**
 
-- **pref**.destination.commands=ems.for.other.njams
+- **pref**.destination.commands=ems2.for.njams
 
 This is the prefix of the commands topic, if it is different to the one that is set in **pref**.destination.
 
