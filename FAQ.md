@@ -68,7 +68,27 @@ This properties default is 10000 (ms) that means that idle sender threads that h
 
 This properties must be set for choosing between the communication types. For each of the previous types you have to use matching set of more properties:
 
+For JMS (In General)
+
+- njams.sdk.communication.jms = **pref** is always the prefix of the properties key. This as to be prepended on each properties left- hand side if the properties should be handed over to an initial context factory.
+
 For JMS (EMS&trade; by Tibco):
+
+**Necessary*
+
+- **pref**.java.naming.factory.initial=com.tibco.tibjms.naming.TibjmsInitialContextFactory
+- **pref**.java.naming.security.principal=JNDI-USERNAME
+- **pref**.java.naming.security.credentials=JNDI-PASSWORD
+- **pref**.java.naming.provider.url=PROVIDER_URL
+- **pref**.connectionFactory=ConnectionFactory
+- **pref**.username=JMS-USERNAME
+- **pref**.password=JMS-PASSWORD
+- **pref**.destination=YOUR-DESTINATION
+
+**Optional**
+
+- **pref**.destination.commands=YOUR-OTHER-TOPIC
+
 
 For HTTP/HTTPS:
 
