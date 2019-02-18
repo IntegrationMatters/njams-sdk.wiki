@@ -70,11 +70,11 @@ This properties must be set for choosing between the communication types. For ea
 
 For JMS (In General)
 
-- njams.sdk.communication.jms = **pref** is always the prefix of the properties key. This as to be prepended on each properties left- hand side if the properties should be handed over to an initial context factory.
+- njams.sdk.communication.jms := **pref** is always the prefix of the properties key. This as to be prepended on each properties left- hand side if the properties should be handed over to an initial context factory.
 
 For JMS (EMS&trade; by Tibco):
 
-**Necessary*
+**Necessary**
 
 - **pref**.java.naming.factory.initial=com.tibco.tibjms.naming.TibjmsInitialContextFactory
 - **pref**.java.naming.security.principal=JNDI-USERNAME
