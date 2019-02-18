@@ -47,13 +47,13 @@ If you call loadSettings(), the System.getProperties() properties will be used a
 
 ## Which settings can I set? ##
 ### Since njams4-sdk-4.0.5 ###
-For the Cloud Communication:
+For cloud communication:
 - njams.sdk.communication.cloud.maxPayloadBytes=YOUR-MAXPAYLOAD-BYTES (Default is 10485760)
 
 This properties default is the upper cap of the json message filesize.
  
 ### Since njams4-sdk-4.0.4 ###
-For the optional parameters:
+For optional parameters:
 - njams.client.sdk.minqueuelength=YOUR-MINIMUM-QUEUELENGTH (Default is 1)
 
 This properties default is 1 sender thread as core thread (that means it can't be closed even if its idle time has been exceeded) that can send project and log messages to the server.
@@ -63,7 +63,17 @@ This properties default is 1 sender thread as core thread (that means it can't b
 This properties default is 10000 (ms) that means that idle sender threads that haven't send any message in the last 10 seconds and are not core threads will be removed.
 
 ### Since njams4-sdk-4.0.0 ###
+*For Communication*
 
+For JMS with JNDI
+
+For HTTP/HTTPS
+
+For Cloud
+
+For configuration
+
+For settings
 
 # How can I use a custom ProcessModelLayouter? #
 If you don't want to use the default ProcessModelLayouter (SimpleProcessModelLayouter), you can do this:
