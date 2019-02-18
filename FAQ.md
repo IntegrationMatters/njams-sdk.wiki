@@ -100,7 +100,7 @@ This is the prefix of the commands topic, if it is different to the one that is 
 
 ### For HTTP/HTTPS: ###
 
-- njams.sdk.communication.http := **pref** is always the prefix of the properties key for http properties. This has to be prepended on each properties left- hand side if the properties should be handed over to an initial context factory.
+- njams.sdk.communication.http := **pref** is always the prefix of the properties key for http properties. This has to be prepended on each properties left-hand side if the properties should be handed over to an initial context factory.
 
 - **pref**.receiver.port=YOUR-RECEIVER-PORT
 
@@ -120,7 +120,7 @@ This is the password for http/s
 
 ### For Cloud: ###
 
-- njams.sdk.communication.cloud := **pref** is always the prefix of the properties key for cloud properties. This has to be prepended on each properties left- hand side if the properties should be handed over to an initial context factory.
+- njams.sdk.communication.cloud := **pref** is always the prefix of the properties key for cloud properties. This has to be prepended on each properties left-hand side if the properties should be handed over to an initial context factory.
 
 - **pref**.endpoint=YOUR-ENDPOINT
 
