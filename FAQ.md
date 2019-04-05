@@ -1,3 +1,5 @@
+# Does the ClientPath need to be unique? #
+Yes, because multiple processes in the SDK (and the Server) rely on the uniqueness of the ClientPath for each individual Njams instance.
 # How can I provide settings to njams? #
 ### Since njams4-sdk-4.0.0 ###
 To determine for your njams which settings provider to use, you have to create a Properties object **props**, with one property:
