@@ -1,3 +1,37 @@
+> **Table of contents**
+> 
+> * [Does the ClientPath need to be unique?](#does-the-clientpath-need-to-be-unique)
+> * [How can I provide startup settings to njams?](#how-can-i-provide-startup-settings-to-njams)
+>   * [Which providers are available?](#which-providers-are-available)
+>     - [FileSettingsProvider](#filesettingsprovider)
+>     - [MemorySettingsProvider](#memorysettingsprovider)
+>     - [PropertiesFileSettingsProvider](#propertiesfilesettingsprovider)
+>     - [SystemPropertiesSettingsProvider](#systempropertiessettingsprovider)
+>   * [Which settings can I set?](#which-settings-can-i-set)
+>     - [Since njams4-sdk-4.0.0](#since-njams4-sdk-400)
+>     - [For Communication:](#for-communication)
+>     - [For JMS](#for-jms)
+>     - [Example for JMS (EMS™ by Tibco):](#example-for-jms-ems-by-tibco)
+>     - [For HTTP/HTTPS:](#for-httphttps)
+>     - [For Cloud:](#for-cloud)
+>     - [Since njams4-sdk-4.0.5](#since-njams4-sdk-405)
+>     - [For configuration:](#for-configuration)
+>     - [For settings:](#for-settings)
+>     - [For optional parameters:](#for-optional-parameters)
+>     - [Since njams4-sdk-4.0.4](#since-njams4-sdk-404)
+> * [How can I use a custom ProcessModelLayouter?](#how-can-i-use-a-custom-processmodellayouter)
+>     - [Since njams4-sdk-4.0.3](#since-njams4-sdk-403)
+>     - [Since njams4-sdk-4.0.0](#since-njams4-sdk-400-1)
+> * [How can I use password encoding for configuration files?](#how-can-i-use-password-encoding-for-configuration-files)
+>     - [Since njams4-sdk-4.0.1](#since-njams4-sdk-401)
+> * [How can I use Datamasking feature and which values are masked by that?](#how-can-i-use-datamasking-feature-and-which-values-are-masked-by-that)
+>   * [Which values are masked?](#which-values-are-masked)
+>     - [Since njams4-sdk-4.0.4](#since-njams4-sdk-404-1)
+>     - [Since njams4-sdk-4.0.0](#since-njams4-sdk-400-2)
+>   * [How can I use Datamasking?](#how-can-i-use-datamasking)
+> * [Howto use Argos Feature to send metrics from SDK](#howto-use-argos-feature-to-send-metrics-from-sdk)
+
+
 # Does the ClientPath need to be unique? #
 Yes, because multiple processes in the SDK (and the Server) rely on the uniqueness of the ClientPath for each individual Njams instance.
 
