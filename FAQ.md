@@ -267,6 +267,8 @@ If the client hasn't been started yet or there were no dynamic changes from the 
 ***
 
 # Howto use Argos Feature to send metrics from SDK
+This feature is available since njams4-sdk-4.11.0
+
 After Njams.start() the new ArgosSender is active and will send every 10 seconds all metrics to a nJAMS Agent. Configuration is done via Settings File with the following properties:
 * njams.client.subagent.host
 * njams.client.subagent.port
