@@ -30,7 +30,7 @@
 >     - [Since njams4-sdk-4.0.0](#since-njams4-sdk-400-2)
 >   * [How can I use Datamasking?](#how-can-i-use-datamasking)
 > * [Howto use Argos Feature to send metrics from SDK](#howto-use-argos-feature-to-send-metrics-from-sdk)
-
+> * [Input Mapping](#input-mapping)
 
 # Does the ClientPath need to be unique? #
 Yes, because multiple processes in the SDK (and the Server) rely on the uniqueness of the ClientPath for each individual Njams instance.
@@ -316,3 +316,68 @@ To create your own metrics you have to implement two classes. Your metric class 
 Your collector has to be registered at the ArgosSender via the addArgosCollector method.
 
 See the build in JVM metric as an example.
+
+# Input Mapping
+
+ActivityModel has an attribute named: "mapping". This will be displayed in nJAMS UI if you click on an Activty.
+The attribute is a String and can contain three different types of Strings:
+
+1. A special JSON structure which will open a tree viewer in UI
+2. Custom JSON which will be displayed in JSON viewer
+3. A plain string which will be shown in a normal text editor.
+
+The JSON structure for the tree has to look like this:
+
+```
+{
+  "name": "stylesheet",
+  "entries": [
+    {
+      "name": "version",
+      "value": "2.0"
+    },
+    {
+      "name": "param",
+      "entries": [
+        {
+          "name": "name",
+          "value": "Start"
+        }
+      ]
+    },
+    {
+      "name": "template",
+      "entries": [
+        {
+          "name": "match",
+          "value": "/"
+        },
+        {
+          "name": "name",
+          "value": "Log-input"
+        },
+        {
+          "name": "ActivityInput",
+          "entries": [
+            {
+              "name": "message",
+              "entries": [
+                {
+                  "name": "value-of",
+                  "entries": [
+                    {
+                      "name": "select",
+                      "value": "concat(\"Other: \", $Start/tns2:movieName, \" Genre: \", $Start/tns2:genre, \" Year: \", string($Start/tns2:year))"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+It must contain an entries array and names and values. The entries can be nested and will create the typical tree structure.
