@@ -30,7 +30,7 @@
 >     - [Since njams4-sdk-4.0.0](#since-njams4-sdk-400-2)
 >   * [How can I use Datamasking?](#how-can-i-use-datamasking)
 > * [Howto use Argos Feature to send metrics from SDK](#howto-use-argos-feature-to-send-metrics-from-sdk)
-> * [Input Mapping](#input-mapping)
+> * [How to fill Input Mapping field](#how-to-fill-input-mapping-field)
 
 # Does the ClientPath need to be unique? #
 Yes, because multiple processes in the SDK (and the Server) rely on the uniqueness of the ClientPath for each individual Njams instance.
@@ -317,7 +317,7 @@ Your collector has to be registered at the ArgosSender via the addArgosCollector
 
 See the build in JVM metric as an example.
 
-# Input Mapping
+# How to fill Input Mapping field
 
 ActivityModel has an attribute named: "mapping". This will be displayed in nJAMS UI if you click on an Activty.
 The attribute is a String and can contain three different types of Strings:
