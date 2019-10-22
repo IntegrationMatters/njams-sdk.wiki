@@ -31,6 +31,7 @@
 >   * [How can I use Datamasking?](#how-can-i-use-datamasking)
 > * [Howto use Argos Feature to send metrics from SDK](#howto-use-argos-feature-to-send-metrics-from-sdk)
 > * [How to fill Input Mapping field](#how-to-fill-input-mapping-field)
+> * [How to fill Configuration field] (#how-to-fill-configuration-field)
 
 # Does the ClientPath need to be unique? #
 Yes, because multiple processes in the SDK (and the Server) rely on the uniqueness of the ClientPath for each individual Njams instance.
@@ -381,3 +382,60 @@ The JSON structure for the tree has to look like this:
 }
 ```
 It must contain an entries array and names and values. The entries can be nested and will create the typical tree structure.
+
+# How to fill configuration field 
+
+ActivityModel has an attribute named: "config". This will be displayed in nJAMS UI if you click on an Activity in lower TAB named Config. 
+It is a String attribute and should contain JSON or plain text.
+
+If it contains JSON the UI will show a tree structure of that JSON. Additionally if there are properties which are surrounded 
+by double % like: %%MyGlobalVariable%% you can click on resolve global variables button in UI and the placeholder will be 
+replaced. The available global variables are located as a String to String Map in the Njams Class via getGlobalVariables.
+
+Sample JSON:
+```
+{
+  "PermittedMessageType ": {
+    "PermittedMessageType ": "XML Text "
+  },
+  "SessionAttributes ": {
+    "SessionAttributes ": {
+      "transacted ": {
+        "transacted ": "false "
+      },
+      "acknowledgeMode ": {
+        "acknowledgeMode ": "1 "
+      },
+      "maxSessions ": {
+        "maxSessions ": "1 "
+      },
+      "destination ": {
+        "destination ": "%%Connections/OrderService_C1/Queue_OrderEntry_C1%% "
+      }
+    }
+  },
+  "ConfigurableHeaders ": {
+    "ConfigurableHeaders ": {
+      "JMSDeliveryMode ": {
+        "JMSDeliveryMode ": "PERSISTENT "
+      },
+      "JMSExpiration ": {
+        "JMSExpiration ": "0 "
+      },
+      "JMSPriority ": {
+        "JMSPriority ": "4 "
+      }
+    }
+  },
+  "ConnectionReference ": {
+    "ConnectionReference ": "/Connections/JMS Connection.sharedjmscon "
+  },
+  "OutDataxsdString ": {
+    "OutDataxsdString ": {
+      "ref ": {
+        "ref ": "pfx3:order "
+      }
+    }
+  }
+}
+```
