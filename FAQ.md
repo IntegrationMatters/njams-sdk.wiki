@@ -31,7 +31,7 @@
 >   * [How can I use Datamasking?](#how-can-i-use-datamasking)
 > * [Howto use Argos Feature to send metrics from SDK](#howto-use-argos-feature-to-send-metrics-from-sdk)
 > * [How to fill Input Mapping field](#how-to-fill-input-mapping-field)
-> * [How to fill Configuration field] (#how-to-fill-configuration-field)
+> * [How to fill Configuration field](#how-to-fill-configuration-field)
 
 # Does the ClientPath need to be unique? #
 Yes, because multiple processes in the SDK (and the Server) rely on the uniqueness of the ClientPath for each individual Njams instance.
