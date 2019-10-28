@@ -309,7 +309,14 @@ After Njams.start() the new ArgosSender is active and will send every 10 seconds
 * njams.client.subagent.port
 * njams.client.subagent.enabled
 
-Per default the ArgosSender is enabled and will send JVM metrics with the build in JVMMetric. 
+Per default the ArgosSender is enabled, but has no collectors enabled. The SDK ships with a JVMCollector, which an SDK based client must instantiate and add using this Java code example:
+
+```
+// add JVMCollector
+JVMCollector jvmCollector = new JVMCollector("testId", "testName", "testType");
+njams.addArgosCollector(jvmCollector);
+```
+
 The implementation is located in package com.im.njams.sdk.argos 
 
 To create your own metrics you have to implement two classes. Your metric class which extends from ArgosMetric and contains your attributes you want to send in a POJO style and Collector class which extends from ArgosCollector and implement the create method which cares about creation of your Metric. 
