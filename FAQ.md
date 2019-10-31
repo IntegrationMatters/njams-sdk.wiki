@@ -235,6 +235,12 @@ This property's default is 1 sender thread as core thread (that means it can't b
 
 This property's default is 10000 (ms) that means that idle sender threads that haven't send any message in the last 10 seconds and are not core threads will be removed.
 
+### Since njams4-sdk-4.0.12 ###
+
+- njams.sdk.logAllErrors=true/false (Default is false)
+
+When this settings is false (default) nJAMS creates error events only for error situations that is not handled by the execution engine. If set to true, nJAMS will also create error events for errors that are handled.
+
 # How can I use a custom ProcessModelLayouter? #
 If you don't want to use the default ProcessModelLayouter (SimpleProcessModelLayouter), you can do this:
 ### Since njams4-sdk-4.0.3 ### 
