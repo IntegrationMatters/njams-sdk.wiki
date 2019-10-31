@@ -239,7 +239,7 @@ This property's default is 10000 (ms) that means that idle sender threads that h
 
 - njams.sdk.logAllErrors=true/false (Default is false)
 
-When this settings is false (default) nJAMS creates error events only for error situations that is not handled by the execution engine. If set to true, nJAMS will also create error events for errors that are handled.
+When this settings is false (default) nJAMS creates error events only for error situations that are not handled by the execution engine. If set to true, nJAMS will also create error events for errors that are handled.
 
 # How can I use a custom ProcessModelLayouter? #
 If you don't want to use the default ProcessModelLayouter (SimpleProcessModelLayouter), you can do this:
@@ -311,9 +311,9 @@ If the client hasn't been started yet or there were no dynamic changes from the 
 This feature is available since njams4-sdk-4.11.0
 
 After Njams.start() the new ArgosSender is active and will send every 10 seconds all metrics to a nJAMS Agent. Configuration is done via Settings File with the following properties:
-* njams.client.subagent.host
-* njams.client.subagent.port
-* njams.client.subagent.enabled
+* njams.sdk.subagent.host
+* njams.sdk.subagent.port
+* njams.sdk.subagent.enabled
 
 Per default the ArgosSender is enabled, but has no collectors enabled. The SDK ships with a JVMCollector, which an SDK based client must instantiate and add using this Java code example:
 
