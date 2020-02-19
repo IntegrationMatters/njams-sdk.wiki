@@ -247,7 +247,7 @@ When this settings is false (default) nJAMS creates error events only for error 
 
 - njams.sdk.datamasking.enabled=true/false (Default is true)
 
-When this setting is true (default) nJAMS enables dataMasking. When false, DataMasking is disabled for the regexes defined in the properties AND in the config.json. Look here for more information: [How can I use Datamasking feature and which values are masked by that?](#How can I use Datamasking feature and which values are masked by that?) (Since 4.0.16)"
+When this setting is true (default) nJAMS enables dataMasking. When false, DataMasking is disabled for the regexes defined in the properties AND in the config.json. Look here for more information: "How can I use Datamasking feature and which values are masked by that? (Since 4.0.16)"
 
 - njams.sdk.datamasking.regex.YOUR-NAME-FOR-A-REGEX = YOUR-REGEX
 
@@ -303,6 +303,11 @@ The Datamasking works for the following values:
 * TraceInput
 * TraceOutput
 ## How can I use Datamasking? ##
+### Since njams4-sdk-4.0.16 ###
+Datamasking is included in SDK and is configured via njams.properties (or other settings) but can still be used like in njams4-sdk-4.0.0. 
+The regexes defined in the njams.properties will have a higher priority that the ones defined in the configuration.json , they will match later than the ones in njams.properties. 
+To define them, look at "Which settings can I set? -> For optional parameters -> Since njams4-sdk-4.0.16"
+### Since njams4-sdk-4.0.0 ###
 1. Datamasking is included in SDK and is configured via config file.
 2. Stop the client where you want to configure datamasking.
 3. Open the json file where the client stores its dynamic configuration (eg. Tracepoints). By default the file's name is "configuration.json". You can change the default name and destination of the configuration.json by handing over a property to the client with key: "njams.sdk.configuration.file.file" and value: `YOURPATH/YOURFILENAME.json`.
