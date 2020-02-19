@@ -19,6 +19,8 @@
 >     - [For settings:](#for-settings)
 >     - [For optional parameters:](#for-optional-parameters)
 >     - [Since njams4-sdk-4.0.4](#since-njams4-sdk-404)
+>     - [Since njams4-sdk-4.0.12](#since-njams4-sdk-4012)
+>     - [Since njams4-sdk-4.0.16](#since-njams4-sdk-4016)
 > * [How can I use a custom ProcessModelLayouter?](#how-can-i-use-a-custom-processmodellayouter)
 >     - [Since njams4-sdk-4.0.3](#since-njams4-sdk-403)
 >     - [Since njams4-sdk-4.0.0](#since-njams4-sdk-400-1)
