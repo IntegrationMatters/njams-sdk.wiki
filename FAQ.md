@@ -247,7 +247,7 @@ When this settings is false (default) nJAMS creates error events only for error 
 
 - njams.sdk.datamasking.enabled=true/false (Default is true)
 
-When this setting is true (default) nJAMS enables dataMasking. When false, DataMasking is disabled for the regexes defined in the properties AND in the config.json. Look here for more information: (#How can I use Datamasking feature and which values are masked by that?) (Since 4.0.16)"
+When this setting is true (default) nJAMS enables dataMasking. When false, DataMasking is disabled for the regexes defined in the properties AND in the config.json. Look here for more information: [How can I use Datamasking feature and which values are masked by that?](#How can I use Datamasking feature and which values are masked by that?) (Since 4.0.16)"
 
 - njams.sdk.datamasking.regex.YOUR-NAME-FOR-A-REGEX = YOUR-REGEX
 
