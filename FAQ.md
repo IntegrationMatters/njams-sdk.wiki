@@ -241,12 +241,25 @@ This property's default is 10000 (ms) that means that idle sender threads that h
 
 When this settings is false (default) nJAMS creates error events only for error situations that are not handled by the execution engine. If set to true, nJAMS will also create error events for errors that are handled.
 
+### Since njams4-sdk-4.0.16 ###
+
+- njams.sdk.datamasking.enabled=true/false (Default is true)
+
+When this setting is true (default) nJAMS enables dataMasking. When false, DataMasking is disabled for the regexes defined in the properties AND in the config.json. Look here for more information: "How can I use Datamasking feature and which values are masked by that? (Since 4.0.16)"
+
+- njams.sdk.datamasking.regex.<YOUR-NAME-FOR-A-REGEX> = <YOUR-REGEX>
+
+You can define multiple datamasking regex key-value pairs. Always use the prefix "njams.sdk.datamasking.regex." for the regexes that should be used for pattern matching to find data that you want to be masked.
+
+E.g. "njams.sdk.datamasking.regex.maskAll = .*" would mask all data that is described in "How can I use Datamasking feature and which values are masked by that?", or "njams.sdk.datamasking.regex.maskPasswords = password: .*" would mask every occurrence of a string that looks like this: "password: <AnythingCanStandHere" and would result in a string that looks like this "*******************", if njams.sdk.datamasking.enabled=true.
+
 # How can I use a custom ProcessModelLayouter? #
 If you don't want to use the default ProcessModelLayouter (SimpleProcessModelLayouter), you can do this:
 ### Since njams4-sdk-4.0.3 ### 
 Use the NoopLayouter that does nothing. You can set the x and y coordinates and the width and height of every ActivityModel by your own. Create a NoopLayouter object ::= noopLayouter and call "setProcessModelLayouter(noopLayouter)" on your Njams object. 
 ### Since njams4-sdk-4.0.0 ###
 Write your own layouter by implementing the interface com.im.njams.sdk.model.layout.ProcessModelLayouter. The method "layout(ProcessModel processModel)" needs to be overriden. Create a YourLayouter object ::= yourLayouter and call "setProcessModelLayouter(yourLayouter)" on your Njams object.
+
 # How can I use password encoding for configuration files? #
 ### Since njams4-sdk-4.0.1 ###
 1. Call ``` java -jar njams-sdk-4.x.x.jar YOUR_NOT_ENCODED_VALUE ```
