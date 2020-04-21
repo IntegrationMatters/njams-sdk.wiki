@@ -260,13 +260,17 @@ E.g. "njams.sdk.datamasking.regex.maskAll = .*" would mask all data that is desc
 - njams.sdk.truncateActivitiesLimit=NUMBER-Of-ACTIVITIES
 
 When setting this option to a positive number, the nJAMS client will stop sending detailed activity- and transition information to the server once that number of activities has been reached. The client will however continue sending job status- and event information. In nJAMS server you will not see transitions between activities for such job instances.
+
 This option goes along with the according setting in nJAMS server. But when using different settings here and in the server, the smaller value (greater than 0) will take effect.
+
 This option is disabled by default.
 
 - njams.sdk.truncateOnSuccess=true/false
 
 When this setting is enabled (true), the nJAMS client will not send detailed activity- and transition information for job instances that completed successfully. The client will however send job status- and event information. Job instances completing with any other status than success are not affected by this setting. In nJAMS server you will not see transitions between activities for such job instances. This setting has only limited effect on job instances that send more than a single message because it only affects the last message being sent.
+
 This option goes along with the according setting in nJAMS server (compress successful transactions). It will be effective if it is either set here in the client, or in the server.
+
 This option is disabled by default (false).
 
 # How can I use a custom ProcessModelLayouter? #
