@@ -257,6 +257,22 @@ E.g. "njams.sdk.datamasking.regex.maskAll = .*" would mask all data that is desc
 
 ### Since njams4-sdk-4.1.0 ###
 
+- njams.client.sdk.deprecatedsubprocesspathfield=true/false (default is false)
+
+This settings must to be set to true when the client sends data to an nJAMS server with version less than 5.1.0. It should be removed (or set to false) when server 5.1.0 or later is used. It is a compatibility setting for changed message format that is supported since nJAMS server 5.1.
+
+- njams.sdk.subagent.enabled=true/false (default is true)
+
+Enables the Argos subagent component provided that the actual client implements that feature. If not implemented, this setting has no effect.
+
+- njams.sdk.subagent.host=AGENT-HOST-NAME-OR-IP (default is localhost)
+
+Specify the host name or IP address of an nJAMS agent instance to that the Argos subagent in the SDK should send its collected metrics. This setting has no effect if the Argos subagent is disabled.
+
+- njams.sdk.subagent.port=AGENT-PORT (default is 6450)
+
+Specify the port number of an nJAMS agent instance to that the Argos subagent in the SDK should send its collected metrics. This setting has no effect if the Argos subagent is disabled.
+
 - njams.sdk.truncateActivitiesLimit=NUMBER-Of-ACTIVITIES
 
 When setting this option to a positive number, the nJAMS client will stop sending detailed activity- and transition information to the server once that number of activities has been reached. The client will however continue sending job status- and event information. In nJAMS server you will not see transitions between activities for such job instances.
@@ -265,7 +281,7 @@ This option goes along with the according setting in nJAMS server. But when usin
 
 This option is disabled by default.
 
-- njams.sdk.truncateOnSuccess=true/false
+- njams.sdk.truncateOnSuccess=true/false (defaul is false)
 
 When this setting is enabled (true), the nJAMS client will not send detailed activity- and transition information for job instances that completed successfully. The client will however send job status- and event information. Job instances completing with any other status than success are not affected by this setting. In nJAMS server you will not see transitions between activities for such job instances. This setting has only limited effect on job instances that send more than a single message because it only affects the last message being sent.
 
