@@ -21,6 +21,7 @@
 >     - [Since njams4-sdk-4.0.4](#since-njams4-sdk-404)
 >     - [Since njams4-sdk-4.0.12](#since-njams4-sdk-4012)
 >     - [Since njams4-sdk-4.0.16](#since-njams4-sdk-4016)
+>     - [Since njams4-sdk-4.1.0](#since-njams4-sdk-410)
 > * [How can I use a custom ProcessModelLayouter?](#how-can-i-use-a-custom-processmodellayouter)
 >     - [Since njams4-sdk-4.0.3](#since-njams4-sdk-403)
 >     - [Since njams4-sdk-4.0.0](#since-njams4-sdk-400-1)
@@ -31,9 +32,11 @@
 >     - [Since njams4-sdk-4.0.4](#since-njams4-sdk-404-1)
 >     - [Since njams4-sdk-4.0.0](#since-njams4-sdk-400-2)
 >   * [How can I use Datamasking?](#how-can-i-use-datamasking)
+>     - [Since njams4-sdk-4.0.16](#since-njams4-sdk-4016-1)
+>     - [Since njams4-sdk-4.0.0](#since-njams4-sdk-400-3)
 > * [Howto use Argos Feature to send metrics from SDK](#howto-use-argos-feature-to-send-metrics-from-sdk)
 > * [How to fill Input Mapping field](#how-to-fill-input-mapping-field)
-> * [How to fill Configuration field](#how-to-fill-configuration-field)
+> * [How to fill configuration field](#how-to-fill-configuration-field)
 
 # Does the ClientPath need to be unique? #
 Yes, because multiple processes in the SDK (and the Server) rely on the uniqueness of the ClientPath for each individual Njams instance.
