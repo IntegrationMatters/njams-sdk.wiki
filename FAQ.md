@@ -282,6 +282,8 @@ When setting this option to a positive number, the nJAMS client will stop sendin
 
 This option goes along with the according setting in nJAMS server. But when using different settings here and in the server, the smaller value (greater than 0) will take effect.
 
+Requires nJAMS server 5.1 or later to work properly.
+
 This option is disabled by default.
 
 - njams.sdk.truncateOnSuccess=true/false (defaul is false)
@@ -289,6 +291,8 @@ This option is disabled by default.
 When this setting is enabled (true), the nJAMS client will not send detailed activity- and transition information for job instances that completed successfully. The client will however send job status- and event information. Job instances completing with any other status than success are not affected by this setting. In nJAMS server you will not see transitions between activities for such job instances. This setting has only limited effect on job instances that send more than a single message because it only affects the last message being sent.
 
 This option goes along with the according setting in nJAMS server (compress successful transactions). It will be effective if it is either set here in the client, or in the server.
+
+Requires nJAMS server 5.1 or later to work properly.
 
 This option is disabled by default (false).
 
