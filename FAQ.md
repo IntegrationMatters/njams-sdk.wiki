@@ -226,13 +226,13 @@ This property is a flush criterium with a default of 30s. If no logmessage has b
 
 This property decides what to do with a logmessage that couldn't be delivered (because of connection loss, full queue, etc.) 
 
-- njams.client.sdk.maxqueuelength=YOUR-MAX-QUEUE-LENGTH(Default is 8)
+- njams.client.sdk.maxqueuelength=YOUR-MAX-QUEUE-LENGTH(Default is 8) (Changed behaviour since SDK 4.1.0! Look there for njams.client.sdk.maxqueuelength and njams.client.sdk.maxsenderthreads)
 
 This property's default is 8 sender threads as maximum threads that can be used. This means if there are more messages to handle than there are sender threads at the moment and the threshold hasn't exceeded, a new thread will be started. If the thread isn't in use for (look below njams.client.sdk.senderthreadidletime), the thread will be removed.
 
 ### Since njams4-sdk-4.0.4 ###
 
-- njams.client.sdk.minqueuelength=YOUR-MINIMUM-QUEUELENGTH (Default is 1)
+- njams.client.sdk.minqueuelength=YOUR-MINIMUM-QUEUELENGTH (Default is 1) (Cannot be used in SDK > 4.1.0. Use njams.client.sdk.minsenderthreads instead)
 
 This property's default is 1 sender thread as core thread (that means it can't be closed even if its idle time has been exceeded) that can send project and log messages to the server.
 
@@ -286,7 +286,7 @@ Requires nJAMS server 5.1 or later to work properly.
 
 This option is disabled by default.
 
-- njams.sdk.truncateOnSuccess=true/false (defaul is false)
+- njams.sdk.truncateOnSuccess=true/false (default is false)
 
 When this setting is enabled (true), the nJAMS client will not send detailed activity- and transition information for job instances that completed successfully. The client will however send job status- and event information. Job instances completing with any other status than success are not affected by this setting. In nJAMS server you will not see transitions between activities for such job instances. This setting has only limited effect on job instances that send more than a single message because it only affects the last message being sent.
 
@@ -295,6 +295,18 @@ This option goes along with the according setting in nJAMS server (compress succ
 Requires nJAMS server 5.1 or later to work properly.
 
 This option is disabled by default (false).
+
+- njams.client.sdk.minsenderthreads=YOUR-MINIMUM-SENDERTHREADS (Default is 1) 
+
+This property's default is 1 sender thread as core thread (that means it can't be closed even if its idle time has been exceeded) that can send project and log messages to the server.
+
+- njams.client.sdk.maxsenderthreads=YOUR-MAXIMUM-SENDERTHREADS(Default is 8) 
+
+This property's default is 8 sender threads as maximum threads that can be used. This means if there are more messages to handle than there are current sender threads and there are less than YOUR-MAXIMUM-SENDERTHREADS, a new thread will be started. If the thread isn't in use for (look at njams.client.sdk.senderthreadidletime), the thread will be removed.
+
+- njams.client.sdk.maxqueuelength=YOUR-MAX-QUEUE-LENGTH(Default is 8) 
+
+This property's default is 8 messages that will be stored in the internal queue before processing will be blocked or messages will be discarded, regarding to the set discard policy.
 
 # How can I use a custom ProcessModelLayouter? #
 If you don't want to use the default ProcessModelLayouter (SimpleProcessModelLayouter), you can do this:
