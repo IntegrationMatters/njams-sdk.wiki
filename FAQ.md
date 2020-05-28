@@ -22,6 +22,7 @@
 >     - [Since njams4-sdk-4.0.12](#since-njams4-sdk-4012)
 >     - [Since njams4-sdk-4.0.16](#since-njams4-sdk-4016)
 >     - [Since njams4-sdk-4.1.0](#since-njams4-sdk-410)
+>     - [Since njams4-sdk-4.1.3](#since-njams4-sdk-413)
 > * [How can I use a custom ProcessModelLayouter?](#how-can-i-use-a-custom-processmodellayouter)
 >     - [Since njams4-sdk-4.0.3](#since-njams4-sdk-403)
 >     - [Since njams4-sdk-4.0.0](#since-njams4-sdk-400-1)
@@ -37,6 +38,7 @@
 > * [Howto use Argos Feature to send metrics from SDK](#howto-use-argos-feature-to-send-metrics-from-sdk)
 > * [How to fill Input Mapping field](#how-to-fill-input-mapping-field)
 > * [How to fill configuration field](#how-to-fill-configuration-field)
+
 
 # Does the ClientPath need to be unique? #
 Yes, because multiple processes in the SDK (and the Server) rely on the uniqueness of the ClientPath for each individual Njams instance.
@@ -307,6 +309,20 @@ This property's default is 8 sender threads as maximum threads that can be used.
 - njams.client.sdk.maxqueuelength=YOUR-MAX-QUEUE-LENGTH(Default is 8) 
 
 This property's default is 8 messages that will be stored in the internal queue before processing will be blocked or messages will be discarded, regarding to the set discard policy.
+
+### Since njams4-sdk-4.1.3 ###
+
+- njams.client.sdk.sharedcommunications=true/false (default is false)
+
+Before release 4.1.3 each `Njams` instance in the SDK had its own dedicated connection pool (senders and receivers) for communicating with the server. Since 4.1.3 this settings controls whether `Njams` instances continue to have their own pool (default, i.e., false), or if a single, global pool shall be shared across all `Njams` instances (true). 
+
+Depending on this setting, the above mentioned settings for min/max sender-threads and queue length either apply to each dedicated sender pool, or the single shared sender pool when using shared communications. This setting therefore has significant effect on the number of connections created.
+
+All `Sender` implementations implicitly support shared connections, but `Receiver`s must explicitly implement sharing support. Currently both `JMS`and `CLOUD` implementations support shared receivers. If shared communications is selected but the receiver does not support sharing, senders are shared but for each `Njams` instance a dedicated receiver instance is created though.
+
+This setting has no meaning for client implementations that create just a single `Njams` instance.
+
+This option is disabled (false) by default, i.e., a dedicated communication pool is created for each `Njams` instance.
 
 # How can I use a custom ProcessModelLayouter? #
 If you don't want to use the default ProcessModelLayouter (SimpleProcessModelLayouter), you can do this:
