@@ -148,13 +148,13 @@ This is the prefix of the commands topic, if it is different to the one that is 
 
 - njams.sdk.communication.http := **pref** is always the prefix of the properties key for http properties. This has to be prepended on each properties left-hand side if the properties should be handed over to an initial context factory.
 
-- **pref**.receiver.port=YOUR-RECEIVER-PORT
+- **pref**.receiver.url=NJAMS-RECEIVER-URL (eg. http://localhost:8080/njams/api/httpcommunication)
 
-This is the port where the receiver listens to.
+This is the url where the receiver in nJAMS listens to for replies to commands. It consists of: <NJAMS_URL>/api/httpcommunication
 
-- **pref**.sender.urlport=YOUR-URL-PORT
+- **pref**.sender.url=YOUR-URL (eg. http://localhost:8080/njams/api/processing/ingest/bw)
 
-This is the port where the senders send messages to.
+This is the url where the senders send messages to. It consists of: <NJAMS_URL>/api/processing/ingest/<NAME_OF_HTTP_DATAPROVIDER_PREFIX>
 
 - **pref**.sender.username=YOUR-USERNAME
 
