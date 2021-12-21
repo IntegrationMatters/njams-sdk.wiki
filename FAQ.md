@@ -148,21 +148,17 @@ This is the prefix of the commands topic, if it is different to the one that is 
 
 - njams.sdk.communication.http := **pref** is always the prefix of the properties key for http properties. This has to be prepended on each properties left-hand side if the properties should be handed over to an initial context factory.
 
-- **pref**.receiver.url=NJAMS-RECEIVER-URL (eg. http://localhost:8080/njams/api/httpcommunication)
+- **pref**.base.url=NJAMS-RECEIVER-URL (eg. http://localhost:8080/njams/)
 
-This is the url where the receiver in nJAMS listens to for replies to commands. It consists of: <NJAMS_URL>/api/httpcommunication
+This is the url where nJAMS server is running
+.
+- **pref**.dataprovider.prefix.url=YOUR_DP_PREFIX (eg. Ddp1)
 
-- **pref**.sender.url=YOUR-URL (eg. http://localhost:8080/njams/api/processing/ingest/bw)
+This is the prefix of the Dataprovider you want to send you Events
 
-This is the url where the senders send messages to. It consists of: <NJAMS_URL>/api/processing/ingest/<NAME_OF_HTTP_DATAPROVIDER_PREFIX>
+- **pref**.ssl.certificate.file=CERTIFICATE-FILE
 
-- **pref**.sender.username=YOUR-USERNAME
-
-This is the username for http/s
-
-- **pref**.sender.password=YOUR-PASSWORD
-
-This is the password for http/s
+This is the full path to your certificate file to use for SSL
 
 ### For Cloud: ###
 
