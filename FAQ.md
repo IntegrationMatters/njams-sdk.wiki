@@ -327,6 +327,10 @@ This option is disabled (false) by default, i.e., a dedicated communication pool
 
 This disables the request for XML lib to do only secure processing. Setting this to true could be helpful if there is an old XML Lib in the project, which does not support the secure processing feature and throws an error when requesting to do so.
 
+- njams.sdk.communication.jms.delivery.mode=PERSISTENT/NON_PERSISTENT (default is PERSISTENT)
+
+Setting the mode to NON_PERSISTENT does not use persistence in JMS provider. 
+**Attention:** This can lead to data loss on JMS provider and create inconstistent data in nJAMS when for example a process is sent in 2 parts and one part is lost because of the non persistent flag. Use this feature only when you can accept this.
 
 # How can I use a custom ProcessModelLayouter? #
 If you don't want to use the default ProcessModelLayouter (SimpleProcessModelLayouter), you can do this:
