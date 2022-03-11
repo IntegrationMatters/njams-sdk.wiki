@@ -23,6 +23,7 @@
 >     - [Since njams4-sdk-4.0.16](#since-njams4-sdk-4016)
 >     - [Since njams4-sdk-4.1.0](#since-njams4-sdk-410)
 >     - [Since njams4-sdk-4.1.3](#since-njams4-sdk-413)
+>     - [Since njams4-sdk-4.2.0](#since-njams4-sdk-420)
 > * [How can I use a custom ProcessModelLayouter?](#how-can-i-use-a-custom-processmodellayouter)
 >     - [Since njams4-sdk-4.0.3](#since-njams4-sdk-403)
 >     - [Since njams4-sdk-4.0.0](#since-njams4-sdk-400-1)
@@ -319,6 +320,13 @@ All `Sender` implementations implicitly support shared connections, but `Receive
 This setting has no meaning for client implementations that create just a single `Njams` instance.
 
 This option is disabled (false) by default, i.e., a dedicated communication pool is created for each `Njams` instance.
+
+### Since njams4-sdk-4.2.0 ###
+
+- njams.client.sdk.disable.secure.processing=true/false (default is false)
+
+This disables the request for XML lib to do only secure processing. Setting this to true could be helpful if there is an old XML Lib in the project, which does not support the secure processing feature and throws an error when requesting to do so.
+
 
 # How can I use a custom ProcessModelLayouter? #
 If you don't want to use the default ProcessModelLayouter (SimpleProcessModelLayouter), you can do this:
