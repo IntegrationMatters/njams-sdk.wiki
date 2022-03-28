@@ -1,59 +1,13 @@
-> **Table of contents**
-> 
-> * [Does the ClientPath need to be unique?](#does-the-clientpath-need-to-be-unique)
-> * [How can I provide startup settings to njams?](#how-can-i-provide-startup-settings-to-njams)
->   * [Which providers are available?](#which-providers-are-available)
->     - [FileSettingsProvider](#filesettingsprovider)
->     - [MemorySettingsProvider](#memorysettingsprovider)
->     - [PropertiesFileSettingsProvider](#propertiesfilesettingsprovider)
->     - [SystemPropertiesSettingsProvider](#systempropertiessettingsprovider)
->   * [Which settings can I set?](#which-settings-can-i-set)
->     - [Since njams4-sdk-4.0.0](#since-njams4-sdk-400)
->     - [For Communication:](#for-communication)
->     - [For JMS](#for-jms)
->     - [Example for JMS (EMS™ by Tibco):](#example-for-jms-ems-by-tibco)
->     - [For HTTP/HTTPS:](#for-httphttps)
->     - [For Cloud:](#for-cloud)
->     - [Since njams4-sdk-4.0.5](#since-njams4-sdk-405)
->     - [For configuration:](#for-configuration)
->     - [For settings:](#for-settings)
->     - [For optional parameters:](#for-optional-parameters)
->     - [Since njams4-sdk-4.0.4](#since-njams4-sdk-404)
->     - [Since njams4-sdk-4.0.12](#since-njams4-sdk-4012)
->     - [Since njams4-sdk-4.0.16](#since-njams4-sdk-4016)
->     - [Since njams4-sdk-4.1.0](#since-njams4-sdk-410)
->     - [Since njams4-sdk-4.1.3](#since-njams4-sdk-413)
->     - [Since njams4-sdk-4.2.0](#since-njams4-sdk-420)
-> * [How can I use a custom ProcessModelLayouter?](#how-can-i-use-a-custom-processmodellayouter)
->     - [Since njams4-sdk-4.0.3](#since-njams4-sdk-403)
->     - [Since njams4-sdk-4.0.0](#since-njams4-sdk-400-1)
-> * [How can I use password encoding for configuration files?](#how-can-i-use-password-encoding-for-configuration-files)
->     - [Since njams4-sdk-4.0.1](#since-njams4-sdk-401)
-> * [How can I use Datamasking feature and which values are masked by that?](#how-can-i-use-datamasking-feature-and-which-values-are-masked-by-that)
->   * [Which values are masked?](#which-values-are-masked)
->     - [Since njams4-sdk-4.0.4](#since-njams4-sdk-404-1)
->     - [Since njams4-sdk-4.0.0](#since-njams4-sdk-400-2)
->   * [How can I use Datamasking?](#how-can-i-use-datamasking)
->     - [Since njams4-sdk-4.0.16](#since-njams4-sdk-4016-1)
->     - [Since njams4-sdk-4.0.0](#since-njams4-sdk-400-3)
-> * [Howto use Argos Feature to send metrics from SDK](#howto-use-argos-feature-to-send-metrics-from-sdk)
-> * [How to fill Input Mapping field](#how-to-fill-input-mapping-field)
-> * [How to fill configuration field](#how-to-fill-configuration-field)
-
-
-# Does the ClientPath need to be unique? #
-Yes, because multiple processes in the SDK (and the Server) rely on the uniqueness of the ClientPath for each individual Njams instance.
-
 # How can I provide startup settings to njams? #
 To set which settings provider to use, you have to create a Properties object **props**, with one property:
 - njams.sdk.settings.provider=**NAME_OF_THE_SETTINGSPROVIDER**
 
 After that you call the SettingsProviderFactory.getSettingsProvider(**props**) to get a provider object.
 
-## Which providers are available? ##
+# Which settings providers are available? #
 There are 4 types of settings providers already implemented (You can write your own as well, use the SettingsProvider interface to implement)
 
-### FileSettingsProvider ###
+## FileSettingsProvider ##
 **NAME_OF_THE_SETTINGSPROVIDER** = "file"
 
 This provider reads .json files. For the provider to know where the file is, you either have to create a Properties object **fileProps**, with one property:
@@ -62,7 +16,7 @@ and call configure(**fileProps**), or you can just create the FileSettingsObject
 
 After that, you can call loadSettings() to get a settings object with the read properties.
 
-### MemorySettingsProvider ###
+## MemorySettingsProvider ##
 **NAME_OF_THE_SETTINGSPROVIDER** = "memory"
 
 This provider holds the properties just in memory. When you call configure(**fileProps**), they will be safed in the MemorySettingsProvider as settings. If you call loadSettings() afterwards, you will get them back as a Settings object. 
@@ -71,7 +25,7 @@ This provider holds the properties just in memory. When you call configure(**fil
 A client restart will result in loosing all settings.
 ***
 
-### PropertiesFileSettingsProvider ###
+## PropertiesFileSettingsProvider ##
 **NAME_OF_THE_SETTINGSPROVIDER** = "propertiesFile"
 
 This provider loads and saves settings to a specified file in common Properties format. It also allows recursively 
@@ -85,26 +39,25 @@ and call configure(**fileProps**), or you don't call configure at all, a File ob
 
 When you call loadSettings() the properties file will be read, and all its parent files aswell. If the child has any properties that the ancestors have aswell, they will be overridden by the child's property (only in the Settings object, not in the real file!).
 
-### SystemPropertiesSettingsProvider ###
+## SystemPropertiesSettingsProvider ##
 **NAME_OF_THE_SETTINGSPROVIDER** = "systemProperties"
 
 This provider uses Java properties for the settings.
 If you call configure(**fileProps**), nothing happens.
 If you call loadSettings(), the System.getProperties() properties will be used as properties for the Settings object.
 
-## Which settings can I set? ##
+# Which settings can I set? #
 
-### Since njams4-sdk-4.0.0 ###
-### For Communication: ###
+## For Communication: ##
 - njams.sdk.communication=JMS|HTTP|HTTPS|CLOUD|YOUR-OWN-COMMUNICATION
 
 This property must be set for choosing between the communication types. For each of the previous types you have to use matching set of more properties:
 
-### For JMS ###
+## For JMS ##
 
 - njams.sdk.communication.jms := **pref** is always the prefix of the properties key for jms properties. This has to be prepended on each properties left-hand side if the properties should be handed over to an initial context factory.
 
-### Example for JMS (EMS&trade; by Tibco): ###
+## Example for JMS (EMS&trade; by Tibco): ##
 
 - njams.sdk.communication=JMS
 
@@ -145,7 +98,7 @@ This is the prefix of the event, command and error queue, and the commands topic
 
 This is the prefix of the commands topic, if it is different to the one that is set in **pref**.destination.
 
-### For HTTP/HTTPS: ###
+## For HTTP/HTTPS: ##
 
 - njams.sdk.communication.http := **pref** is always the prefix of the properties key for http properties. This has to be prepended on each properties left-hand side if the properties should be handed over to an initial context factory.
 
@@ -157,11 +110,12 @@ This is the url where nJAMS server is running
 
 This is the prefix of the Dataprovider you want to send you Events
 
-- **pref**.ssl.certificate.file=CERTIFICATE-FILE
+- **pref**.ssl.certificate.file=CERTSIFICATE-FILE
 
 This is the full path to your certificate file to use for SSL
+`Since njams4-sdk-4.2.0`
 
-### For Cloud: ###
+## For Cloud: ##
 
 - njams.sdk.communication.cloud := **pref** is always the prefix of the properties key for cloud properties. This has to be prepended on each properties left-hand side if the properties should be handed over to an initial context factory.
 
@@ -185,11 +139,10 @@ This is the path to the certificate.pem file.
 
 This is the path to the private.pem.key file.
 
-### Since njams4-sdk-4.0.5 ###
-
 - **pref**.maxPayloadBytes=YOUR-MAXPAYLOAD-BYTES (Default is 10485760)
 
 This properties default is the upper cap of the json message filesize.
+`Since njams4-sdk-4.0.5`
 
 ### For configuration: ###
 
@@ -211,7 +164,8 @@ This property overrides njams.sdk.settings.properties.parent with **YOUR-KEY**. 
 
 would be used instead of **PATH-TO-YOUR-PARENT**.
 
-### For optional parameters: ###
+
+## For optional parameters: ##
 
 - njams.client.sdk.flushsize=YOUR-FLUSHSIZE (Default is 5242880 (in bytes))
 
@@ -229,27 +183,28 @@ This property decides what to do with a logmessage that couldn't be delivered (b
 
 This property's default is 8 sender threads as maximum threads that can be used. This means if there are more messages to handle than there are sender threads at the moment and the threshold hasn't exceeded, a new thread will be started. If the thread isn't in use for (look below njams.client.sdk.senderthreadidletime), the thread will be removed.
 
-### Since njams4-sdk-4.0.4 ###
-
 - njams.client.sdk.minqueuelength=YOUR-MINIMUM-QUEUELENGTH (Default is 1) (Cannot be used in SDK > 4.1.0. Use njams.client.sdk.minsenderthreads instead)
 
 This property's default is 1 sender thread as core thread (that means it can't be closed even if its idle time has been exceeded) that can send project and log messages to the server.
+
+`Since njams4-sdk-4.0.4`
 
 - njams.client.sdk.senderthreadidletime=YOUR-SENDER-THREAD-IDLE-TIME (Default is 10000)(in ms)
 
 This property's default is 10000 (ms) that means that idle sender threads that haven't send any message in the last 10 seconds and are not core threads will be removed.
 
-### Since njams4-sdk-4.0.12 ###
+`Since njams4-sdk-4.0.4`
 
 - njams.sdk.logAllErrors=true/false (Default is false)
 
 When this settings is false (default) nJAMS creates error events only for error situations that are not handled by the execution engine. If set to true, nJAMS will also create error events for errors that are handled.
-
-### Since njams4-sdk-4.0.16 ###
+Since njams4-sdk-4.0.12
 
 - njams.sdk.datamasking.enabled=true/false (Default is true)
 
 When this setting is true (default) nJAMS enables dataMasking. When false, DataMasking is disabled for the regexes defined in the properties AND in the config.json. Look here for more information: "How can I use Datamasking feature and which values are masked by that? (Since 4.0.16)"
+
+`Since njams4-sdk-4.0.16`
 
 - njams.sdk.datamasking.regex.YOUR-NAME-FOR-A-REGEX = YOUR-REGEX
 
@@ -257,23 +212,31 @@ You can define multiple datamasking regex key-value pairs. Always use the prefix
 
 E.g. "njams.sdk.datamasking.regex.maskAll = .*" would mask all data that is described in "How can I use Datamasking feature and which values are masked by that?", or "njams.sdk.datamasking.regex.maskPasswords = password: .*" would mask every occurrence of a string that looks like this: "password: <AnythingCanStandHere" and would result in a string that looks like this "*******************", if njams.sdk.datamasking.enabled=true.
 
-### Since njams4-sdk-4.1.0 ###
+`Since njams4-sdk-4.0.16`
 
 - njams.client.sdk.deprecatedsubprocesspathfield=true/false (default is false)
 
 This settings must to be set to true when the client sends data to an nJAMS server with version less than 5.1.0. It should be removed (or set to false) when server 5.1.0 or later is used. It is a compatibility setting for changed message format that is supported since nJAMS server 5.1.
 
+`Since njams4-sdk-4.1.0`
+
 - njams.sdk.subagent.enabled=true/false (default is true)
 
 Enables the Argos subagent component provided that the actual client implements that feature. If not implemented, this setting has no effect.
+
+`Since njams4-sdk-4.1.0`
 
 - njams.sdk.subagent.host=AGENT-HOST-NAME-OR-IP (default is localhost)
 
 Specify the host name or IP address of an nJAMS agent instance to that the Argos subagent in the SDK should send its collected metrics. This setting has no effect if the Argos subagent is disabled.
 
+`Since njams4-sdk-4.1.0`
+
 - njams.sdk.subagent.port=AGENT-PORT (default is 6450)
 
 Specify the port number of an nJAMS agent instance to that the Argos subagent in the SDK should send its collected metrics. This setting has no effect if the Argos subagent is disabled.
+
+`Since njams4-sdk-4.1.0`
 
 - njams.sdk.truncateActivitiesLimit=NUMBER-Of-ACTIVITIES
 
@@ -285,6 +248,8 @@ Requires nJAMS server 5.1 or later to work properly.
 
 This option is disabled by default.
 
+`Since njams4-sdk-4.1.0`
+
 - njams.sdk.truncateOnSuccess=true/false (default is false)
 
 When this setting is enabled (true), the nJAMS client will not send detailed activity- and transition information for job instances that completed successfully. The client will however send job status- and event information. Job instances completing with any other status than success are not affected by this setting. In nJAMS server you will not see transitions between activities for such job instances. This setting has only limited effect on job instances that send more than a single message because it only affects the last message being sent.
@@ -295,19 +260,25 @@ Requires nJAMS server 5.1 or later to work properly.
 
 This option is disabled by default (false).
 
+`Since njams4-sdk-4.1.0`
+
 - njams.client.sdk.minsenderthreads=YOUR-MINIMUM-SENDERTHREADS (Default is 1) 
 
 This property's default is 1 sender thread as core thread (that means it can't be closed even if its idle time has been exceeded) that can send project and log messages to the server.
+
+`Since njams4-sdk-4.1.0`
 
 - njams.client.sdk.maxsenderthreads=YOUR-MAXIMUM-SENDERTHREADS(Default is 8) 
 
 This property's default is 8 sender threads as maximum threads that can be used. This means if there are more messages to handle than there are current sender threads and there are less than YOUR-MAXIMUM-SENDERTHREADS, a new thread will be started. If the thread isn't in use for (look at njams.client.sdk.senderthreadidletime), the thread will be removed.
 
+`Since njams4-sdk-4.1.0`
+
 - njams.client.sdk.maxqueuelength=YOUR-MAX-QUEUE-LENGTH(Default is 8) 
 
 This property's default is 8 messages that will be stored in the internal queue before processing will be blocked or messages will be discarded, regarding to the set discard policy.
 
-### Since njams4-sdk-4.1.3 ###
+`Since njams4-sdk-4.1.0`
 
 - njams.client.sdk.sharedcommunications=true/false (default is false)
 
@@ -321,26 +292,33 @@ This setting has no meaning for client implementations that create just a single
 
 This option is disabled (false) by default, i.e., a dedicated communication pool is created for each `Njams` instance.
 
-### Since njams4-sdk-4.2.0 ###
+`Since njams4-sdk-4.1.3`
 
 - njams.client.sdk.disable.secure.processing=true/false (default is false)
 
 This disables the request for XML lib to do only secure processing. Setting this to true could be helpful if there is an old XML Lib in the project, which does not support the secure processing feature and throws an error when requesting to do so.
+
+`Since njams4-sdk-4.2.0`
 
 - njams.sdk.communication.jms.delivery.mode=PERSISTENT/NON_PERSISTENT (default is PERSISTENT)
 
 Setting the mode to NON_PERSISTENT does not use persistence in JMS provider. 
 **Attention:** This can lead to data loss on JMS provider and create inconstistent data in nJAMS when for example a process is sent in 2 parts and one part is lost because of the non persistent flag. Use this feature only when you can accept this.
 
+`Since njams4-sdk-4.2.0`
+
 # How can I use a custom ProcessModelLayouter? #
 If you don't want to use the default ProcessModelLayouter (SimpleProcessModelLayouter), you can do this:
-### Since njams4-sdk-4.0.3 ### 
+
 Use the NoopLayouter that does nothing. You can set the x and y coordinates and the width and height of every ActivityModel by your own. Create a NoopLayouter object ::= noopLayouter and call "setProcessModelLayouter(noopLayouter)" on your Njams object. 
-### Since njams4-sdk-4.0.0 ###
-Write your own layouter by implementing the interface com.im.njams.sdk.model.layout.ProcessModelLayouter. The method "layout(ProcessModel processModel)" needs to be overriden. Create a YourLayouter object ::= yourLayouter and call "setProcessModelLayouter(yourLayouter)" on your Njams object.
+
+`Since njams4-sdk-4.0.3`
+
+Write your own layouter by implementing the interface com.im.njams.sdk.model.layout.ProcessModelLayouter. The method "layout(ProcessModel processModel)" needs to be overriden. Create a YourLayouter object ::= yourLayouter and call "setProcessModelLayouter(yourLayouter)" on your Njams object. 
+
+`Since njams4-sdk-4.0.0`
 
 # How can I use password encoding for configuration files? #
-### Since njams4-sdk-4.0.1 ###
 1. Call ``` java -jar njams-sdk-4.x.x.jar YOUR_NOT_ENCODED_VALUE ```
 2. Something like 
     ``` This is the encoded argument: 
@@ -357,9 +335,11 @@ Don't prepend '??' on the value you want to encode! This is used to determine wh
 ***
 3. Go to the config file and replace the corresponding value with the encoded value. The SDK will decode it when needed.
 
+`Since njams4-sdk-4.0.1`
+
 # How can I use Datamasking feature and which values are masked by that? #
 ## Which values are masked? ##
-### Since njams4-sdk-4.0.4 ###
+
 The Datamasking works for the following values:
 * TraceInput
 * TraceOutput
@@ -375,16 +355,25 @@ The Datamasking works for the following values:
 * BusinessService
 * All other attributes
 
-### Since njams4-sdk-4.0.0 ###
+`Since njams4-sdk-4.0.4`
+
 The Datamasking works for the following values:
 * TraceInput
 * TraceOutput
-## How can I use Datamasking? ##
-### Since njams4-sdk-4.0.16 ###
+
+`Since njams4-sdk-4.0.0`
+
+# Does the ClientPath need to be unique? #
+Yes, because multiple processes in the SDK (and the Server) rely on the uniqueness of the ClientPath for each individual Njams instance.
+
+# How can I use Datamasking? #
+
 Datamasking is included in SDK and is configured via njams.properties (or other settings) but can still be used like in njams4-sdk-4.0.0. 
 The regexes defined in the njams.properties will have a higher priority that the ones defined in the configuration.json , they will match later than the ones in njams.properties. 
-To define them, look at "Which settings can I set? -> For optional parameters -> Since njams4-sdk-4.0.16"
-### Since njams4-sdk-4.0.0 ###
+To define them, look at "Which settings can I set? -> For optional parameters
+
+`Since njams4-sdk-4.0.16`
+
 1. Datamasking is included in SDK and is configured via config file.
 2. Stop the client where you want to configure datamasking.
 3. Open the json file where the client stores its dynamic configuration (eg. Tracepoints). By default the file's name is "configuration.json". You can change the default name and destination of the configuration.json by handing over a property to the client with key: "njams.sdk.configuration.file.file" and value: `YOURPATH/YOURFILENAME.json`.
@@ -405,7 +394,6 @@ If the client hasn't been started yet or there were no dynamic changes from the 
 ***
 
 # Howto use Argos Feature to send metrics from SDK
-This feature is available since njams4-sdk-4.11.0
 
 After Njams.start() the new ArgosSender is active and will send every 10 seconds all metrics to a nJAMS Agent. Configuration is done via Settings File with the following properties:
 * njams.sdk.subagent.host
@@ -427,6 +415,8 @@ To create your own metrics you have to implement two classes. Your metric class 
 Your collector has to be registered at the ArgosSender via the addArgosCollector method.
 
 See the build in JVM metric as an example.
+
+This feature is available `since njams4-sdk-4.11.0`
 
 # How to fill Input Mapping field
 
@@ -549,3 +539,4 @@ Sample JSON:
   }
 }
 ```
+
