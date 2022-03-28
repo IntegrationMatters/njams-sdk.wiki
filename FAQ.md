@@ -144,13 +144,13 @@ This is the path to the private.pem.key file.
 This properties default is the upper cap of the json message filesize.
 `Since njams4-sdk-4.0.5`
 
-### For configuration: ###
+## For configuration: ##
 
 - njams.sdk.configuration.provider=file|memory (Default is file)
 
 This property is for choosing between saving tracepoints, extract, etc. in memory or in a file.
 
-### For settings: ###
+## For settings: ##
 
 - njams.sdk.settings.properties.parent=**PATH-TO-YOUR-PARENT**
 
