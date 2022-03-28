@@ -337,7 +337,11 @@ Don't prepend '??' on the value you want to encode! This is used to determine wh
 
 `Since njams4-sdk-4.0.1`
 
+# Does the ClientPath need to be unique? #
+Yes, because multiple processes in the SDK (and the Server) rely on the uniqueness of the ClientPath for each individual Njams instance.
+
 # How can I use Datamasking feature and which values are masked by that? #
+
 ## Which values are masked? ##
 
 The Datamasking works for the following values:
@@ -363,11 +367,6 @@ The Datamasking works for the following values:
 
 `Since njams4-sdk-4.0.0`
 
-# Does the ClientPath need to be unique? #
-Yes, because multiple processes in the SDK (and the Server) rely on the uniqueness of the ClientPath for each individual Njams instance.
-
-# How can I use Datamasking? #
-
 Datamasking is included in SDK and is configured via njams.properties (or other settings) but can still be used like in njams4-sdk-4.0.0. 
 The regexes defined in the njams.properties will have a higher priority that the ones defined in the configuration.json , they will match later than the ones in njams.properties. 
 To define them, look at "Which settings can I set? -> For optional parameters
@@ -392,6 +391,8 @@ If the client hasn't been started yet or there were no dynamic changes from the 
     }   
 ```
 ***
+
+
 
 # Howto use Argos Feature to send metrics from SDK
 
