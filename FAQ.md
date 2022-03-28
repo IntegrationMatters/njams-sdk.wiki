@@ -342,31 +342,6 @@ Yes, because multiple processes in the SDK (and the Server) rely on the uniquene
 
 # How can I use Datamasking feature and which values are masked by that? #
 
-## Which values are masked? ##
-
-The Datamasking works for the following values:
-* TraceInput
-* TraceOutput
-* EventMessage
-* EventCode
-* EventPayload
-* EventStackTrace
-* StartData
-* CorrelationLogId
-* ExternalLogId
-* BusinessObject
-* ParentLogId
-* BusinessService
-* All other attributes
-
-`Since njams4-sdk-4.0.4`
-
-The Datamasking works for the following values:
-* TraceInput
-* TraceOutput
-
-`Since njams4-sdk-4.0.0`
-
 Datamasking is included in SDK and is configured via njams.properties (or other settings) but can still be used like in njams4-sdk-4.0.0. 
 The regexes defined in the njams.properties will have a higher priority that the ones defined in the configuration.json , they will match later than the ones in njams.properties. 
 To define them, look at "Which settings can I set? -> For optional parameters
@@ -392,7 +367,30 @@ If the client hasn't been started yet or there were no dynamic changes from the 
 ```
 ***
 
+## Which values are masked? ##
 
+The Datamasking works for the following values:
+* TraceInput
+* TraceOutput
+
+`Since njams4-sdk-4.0.0`
+
+The Datamasking works for the following values:
+* TraceInput
+* TraceOutput
+* EventMessage
+* EventCode
+* EventPayload
+* EventStackTrace
+* StartData
+* CorrelationLogId
+* ExternalLogId
+* BusinessObject
+* ParentLogId
+* BusinessService
+* All other attributes
+
+`Since njams4-sdk-4.0.4`
 
 # Howto use Argos Feature to send metrics from SDK
 
