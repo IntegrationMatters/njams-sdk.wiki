@@ -49,13 +49,13 @@ If you call loadSettings(), the System.getProperties() properties will be used a
 # Which settings can I set? #
 
 ## For Communication: ##
-### njams.sdk.communication=JMS|HTTP|HTTPS|CLOUD|YOUR-OWN-COMMUNICATION ###
+- njams.sdk.communication=JMS|HTTP|HTTPS|CLOUD|YOUR-OWN-COMMUNICATION
 
 This property must be set for choosing between the communication types. For each of the previous types you have to use matching set of more properties:
 
 ## For JMS ##
 
-### njams.sdk.communication.jms := **pref** is always the prefix of the properties key for jms properties. This has to be prepended on each properties left-hand side if the properties should be handed over to an initial context factory. ###
+- njams.sdk.communication.jms := **pref** is always the prefix of the properties key for jms properties. This has to be prepended on each properties left-hand side if the properties should be handed over to an initial context factory.
 
 ### Example for JMS (EMS&trade; by Tibco): ###
 
