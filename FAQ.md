@@ -202,7 +202,7 @@ Since njams4-sdk-4.0.12
 
 - njams.sdk.datamasking.enabled=true/false (Default is true)
 
-When this setting is true (default) nJAMS enables dataMasking. When false, DataMasking is disabled for the regexes defined in the properties AND in the config.json. Look here for more information: "How can I use Datamasking feature and which values are masked by that? (Since 4.0.16)"
+When this setting is true (default) nJAMS enables dataMasking. When false, DataMasking is disabled for the regexes defined in the properties AND in the config.json.
 
 `Since njams4-sdk-4.0.16`
 
