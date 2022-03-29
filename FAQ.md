@@ -49,7 +49,7 @@ If you call loadSettings(), the System.getProperties() properties will be used a
 # Which settings can I set? #
 
 ## For Communication: ##
-- njams.sdk.communication=JMS|HTTP|HTTPS|CLOUD|YOUR-OWN-COMMUNICATION
+- njams.sdk.communication=JMS|HTTP|HTTPS|CLOUD|KAFKA|YOUR-OWN-COMMUNICATION
 
 This property must be set for choosing between the communication types. For each of the previous types you have to use matching set of more properties:
 
@@ -114,6 +114,39 @@ This is the prefix of the Dataprovider you want to send you Events
 
 This is the full path to your certificate file to use for SSL
 `Since njams4-sdk-4.2.0`
+
+## For Kafka:  `Since njams4-sdk-4.2.0`
+
+- njams.sdk.communication=KAFKA
+
+- njams.sdk.communication.kafka := **pref** is always the prefix of the properties key for Kafka properties. This has to be prepended on each properties left-hand side.
+
+- **pref**.client.bootstrap.servers=HOST1:PORT1[,HOST2:PORT2[,...]]
+
+This is the only mandatory client property that is used to list bootstrap servers (comma separated) for connecting to a Kafka cluster.
+
+- **pref**.topicPrefix=PREFIX
+
+This is the prefix of the event, project, commands, and optional error topics. The topics have to exists in the according Kafka cluster. Default is 'njams'.
+
+- **pref**.replyProducerIdleTime=IDLE_TIME_MS
+
+The producer sending replies for processed commands will be closed if it has not been used for the specified time in milliseconds. The default is 30000.
+
+- **pref**.commandsTopic=COMMANDS_TOPIC
+
+Allows specifying a specific commands topic, overriding the default that is resolved from the `topicPrefix` setting.
+
+- **pref**.client.*
+- **pref**.consumer.*
+- **pref**.producer.*
+- **pref**.admin.*
+
+All properties with theses prefixes are directly passed to the Kafka clients used by the SDK. E.g., the only one mandatory setting is `boostrap.servers` (see above). 
+**pref**.client.* is a shortcut for properties that shall be used for all client types, i.e., it includes the consumer, producer, and admin prefix. Properties using one of the other prefixes will only be used for the respective client type, e.g., any setting starting with **pref**.consumer.* will only be used when creating a Kafka consumer, while settings starting with **pref**.client.* will be used for all client types.
+
+Refer to the official Kafka client documentation for supported properties.
+
 
 ## For Cloud: ##
 
