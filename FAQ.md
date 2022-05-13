@@ -119,7 +119,7 @@ This is the full path to your certificate file to use for SSL
 
 - njams.sdk.communication=KAFKA
 
-- njams.sdk.communication.kafka := **pref** is always the prefix of the properties key for Kafka properties. This has to be prepended on each properties left-hand side.
+- njams.sdk.communication.kafka := **pref** is always the prefix of the properties key for Kafka properties. This has to be prepended on each property's left-hand side.
 
 - **pref**.client.bootstrap.servers=HOST1:PORT1[,HOST2:PORT2[,...]]
 
@@ -135,13 +135,13 @@ The producer sending replies for processed commands will be closed if it has not
 
 - **pref**.commandsTopic=COMMANDS_TOPIC `deprecated`
 
-Allows specifying a specific commands topic, overriding the default that is resolved from the `topicPrefix` setting.
 `Deprecated`: This option will be removed in a future release.
+Allows specifying a specific commands topic, overriding the default that is resolved from the `topicPrefix` setting.
 
-- **pref**.largeMessageMode=discard|split `since 4.2.2; deprecated`
+- **pref**.largeMessageMode=discard|split `since njams4-sdk-4.2.2; deprecated`
 
-How to treat messages larger than the maximum size supported by Kafka. With the default value `split` large messages are split into chunks before sending to Kafka. This option requires nJAMS server 5.2.2 or later. The `discard` option is only for using nJAMS server 5.2.0 or 5.2.1 that do not support split Kafka messages. With this option, the SDK will discard messages that are too large for being transported via Kafka.
 `Deprecated`: This option is only for supporting nJAMS server 5.2.0 and 5.2.1 and will be removed in a future release.
+How to treat messages larger than the maximum size supported by Kafka. With the default value `split` large messages are split into chunks before sending to Kafka. This option requires nJAMS server 5.2.2 or later. The `discard` option is only for using nJAMS server 5.2.0 or 5.2.1 that do not support split Kafka messages. With this option, the SDK will discard messages that are too large for being transported via Kafka.
 
 - **pref**.client.*
 - **pref**.consumer.*
