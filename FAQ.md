@@ -133,9 +133,15 @@ This is the prefix of the event, project, commands, and optional error topics. T
 
 The producer sending replies for processed commands will be closed if it has not been used for the specified time in milliseconds. The default is 30000.
 
-- **pref**.commandsTopic=COMMANDS_TOPIC
+- **pref**.commandsTopic=COMMANDS_TOPIC `deprecated`
 
 Allows specifying a specific commands topic, overriding the default that is resolved from the `topicPrefix` setting.
+`Deprecated`: This option will be removed in a future release.
+
+- **pref**.largeMessageMode=discard|split `since 4.2.2; deprecated`
+
+How to treat messages larger than the maximum size supported by Kafka. With the default value `split` large messages are split into chunks before sending to Kafka. This option requires nJAMS server 5.2.2 or later. The `discard` option is only for using nJAMS server 5.2.0 or 5.2.1 that do not support split Kafka messages. With this option, the SDK will discard messages that are too large for being transported via Kafka.
+`Deprecated`: This option is only for supporting nJAMS server 5.2.0 and 5.2.1 and will be removed in a future release.
 
 - **pref**.client.*
 - **pref**.consumer.*
