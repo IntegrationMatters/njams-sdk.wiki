@@ -346,6 +346,12 @@ Setting the mode to NON_PERSISTENT does not use persistence in JMS provider.
 
 `Since njams4-sdk-4.2.0`
 
+- njams.client.sdk.disable.startdata=true/false (default is false)
+
+If set to true, this option globally disables collecting job start-data. Note that collecting start-data is required when using nJAMS replay functionality.
+
+`Since njams4-sdk-4.2.3`
+
 # How can I use a custom ProcessModelLayouter? #
 If you don't want to use the default ProcessModelLayouter (SimpleProcessModelLayouter), you can do this:
 
