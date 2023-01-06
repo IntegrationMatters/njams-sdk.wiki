@@ -153,36 +153,6 @@ All properties with theses prefixes are directly passed to the Kafka clients use
 
 Refer to the official Kafka client documentation for supported properties.
 
-
-## For Cloud: ##
-
-- njams.sdk.communication.cloud := **pref** is always the prefix of the properties key for cloud properties. This has to be prepended on each properties left-hand side if the properties should be handed over to an initial context factory.
-
-- **pref**.endpoint=YOUR-ENDPOINT
-
-This is the ingest point of the cloud instance.
-
-- **pref**.apikey=YOUR-APIKEY
-
-This is the path to the api.key file.
-
-- **pref**.client.instanceId=YOUR-INSTANCEID
-
-This is the name of the njams cloud instance.
-
-- **pref**.client.certificate=YOUR-CERTIFICATE
-
-This is the path to the certificate.pem file.
-
-- **pref**.client.privatekey=YOUR-PRIVATEKEY
-
-This is the path to the private.pem.key file.
-
-- **pref**.maxPayloadBytes=YOUR-MAXPAYLOAD-BYTES (Default is 10485760)
-
-This properties default is the upper cap of the json message filesize.
-`Since njams4-sdk-4.0.5`
-
 ## For configuration: ##
 
 - njams.sdk.configuration.provider=file|memory (Default is file)
