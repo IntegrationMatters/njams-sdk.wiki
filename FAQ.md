@@ -176,15 +176,18 @@ would be used instead of **PATH-TO-YOUR-PARENT**.
 
 ## For optional parameters: ##
 
-- njams.client.sdk.flushsize=YOUR-FLUSHSIZE (Default is 5242880 (in bytes))
+- njams.client.sdk.flushsize=YOUR-FLUSHSIZE (Default is 5242880 (in bytes)) `Deprecated since njams4-sdk-5.0.0`
+- njams.sdk.flushsize=YOUR-FLUSHSIZE (Default is 5242880 (in bytes)) `Since njams4-sdk-5.0.0`
 
 This property is a flush criterium with a default of 5mb. If the flush size of the logmessage exceedes this threshold, the message will be flushed.
 
-- njams.client.sdk.flush_interval=YOUR-FLUSH-INTERVAL(Default is 30 (in seconds))
+- njams.client.sdk.flush_interval=YOUR-FLUSH-INTERVAL(Default is 30 (in seconds)) `Deprecated since njams4-sdk-5.0.0`
+- njams.sdk.flush_interval=YOUR-FLUSH-INTERVAL(Default is 30 (in seconds)) `Since njams4-sdk-5.0.0`
 
 This property is a flush criterium with a default of 30s. If no logmessage has been sent in the last 30 seconds, the logmessage will be flushed now.
 
-- njams.client.sdk.discardpolicy=none|onconnectionloss|discard (Default is none)
+- njams.client.sdk.discardpolicy=none|onconnectionloss|discard (Default is none) `Deprecated since njams4-sdk-5.0.0`
+- njams.sdk.discardpolicy=none|onconnectionloss|discard (Default is none) `Since njams4-sdk-5.0.0`
 
 This property decides what to do with a logmessage that couldn't be delivered (because of connection loss, full queue, etc.) 
 
@@ -192,13 +195,14 @@ This property decides what to do with a logmessage that couldn't be delivered (b
 
 This property's default is 8 sender threads as maximum threads that can be used. This means if there are more messages to handle than there are sender threads at the moment and the threshold hasn't exceeded, a new thread will be started. If the thread isn't in use for (look below njams.client.sdk.senderthreadidletime), the thread will be removed.
 
-- njams.client.sdk.minqueuelength=YOUR-MINIMUM-QUEUELENGTH (Default is 1) (Cannot be used in SDK > 4.1.0. Use njams.client.sdk.minsenderthreads instead)
+- njams.client.sdk.minqueuelength=YOUR-MINIMUM-QUEUELENGTH (Default is 1) `removed in njams4-sdk-4.1.0` (Use njams.client.sdk.minsenderthreads instead)
 
 This property's default is 1 sender thread as core thread (that means it can't be closed even if its idle time has been exceeded) that can send project and log messages to the server.
 
 `Since njams4-sdk-4.0.4`
 
-- njams.client.sdk.senderthreadidletime=YOUR-SENDER-THREAD-IDLE-TIME (Default is 10000)(in ms)
+- njams.client.sdk.senderthreadidletime=YOUR-SENDER-THREAD-IDLE-TIME (in ms) (Default is 10000) `Deprecated since njams4-sdk-5.0.0`
+- njams.sdk.senderthreadidletime=YOUR-SENDER-THREAD-IDLE-TIME (in ms) (Default is 10000) `Since njams4-sdk-5.0.0`
 
 This property's default is 10000 (ms) that means that idle sender threads that haven't send any message in the last 10 seconds and are not core threads will be removed.
 
@@ -223,7 +227,8 @@ E.g. "njams.sdk.datamasking.regex.maskAll = .*" would mask all data that is desc
 
 `Since njams4-sdk-4.0.16`
 
-- njams.client.sdk.deprecatedsubprocesspathfield=true/false (default is false)
+- njams.client.sdk.deprecatedsubprocesspathfield=true/false (default is false) `Deprecated since njams4-sdk-5.0.0`
+- njams.sdk.deprecatedsubprocesspathfield=true/false (default is false) `Since njams4-sdk-5.0.0`
 
 This settings must to be set to true when the client sends data to an nJAMS server with version less than 5.1.0. It should be removed (or set to false) when server 5.1.0 or later is used. It is a compatibility setting for changed message format that is supported since nJAMS server 5.1.
 
@@ -271,25 +276,29 @@ This option is disabled by default (false).
 
 `Since njams4-sdk-4.1.0`
 
-- njams.client.sdk.minsenderthreads=YOUR-MINIMUM-SENDERTHREADS (Default is 1) 
+- njams.client.sdk.minsenderthreads=YOUR-MINIMUM-SENDERTHREADS (Default is 1) `Deprecated since njams4-sdk-5.0.0`
+- njams.sdk.minsenderthreads=YOUR-MINIMUM-SENDERTHREADS (Default is 1) `Since njams4-sdk-5.0.0`
 
 This property's default is 1 sender thread as core thread (that means it can't be closed even if its idle time has been exceeded) that can send project and log messages to the server.
 
 `Since njams4-sdk-4.1.0`
 
-- njams.client.sdk.maxsenderthreads=YOUR-MAXIMUM-SENDERTHREADS(Default is 8) 
+- njams.client.sdk.maxsenderthreads=YOUR-MAXIMUM-SENDERTHREADS (Default is 8) `Deprecated since njams4-sdk-5.0.0`
+- njams.sdk.maxsenderthreads=YOUR-MAXIMUM-SENDERTHREADS (Default is 8) `Since njams4-sdk-5.0.0`
 
 This property's default is 8 sender threads as maximum threads that can be used. This means if there are more messages to handle than there are current sender threads and there are less than YOUR-MAXIMUM-SENDERTHREADS, a new thread will be started. If the thread isn't in use for (look at njams.client.sdk.senderthreadidletime), the thread will be removed.
 
 `Since njams4-sdk-4.1.0`
 
-- njams.client.sdk.maxqueuelength=YOUR-MAX-QUEUE-LENGTH(Default is 8) 
+- njams.client.sdk.maxqueuelength=YOUR-MAX-QUEUE-LENGTH (Default is 8) `Deprecated since njams4-sdk-5.0.0`
+- njams.sdk.maxqueuelength=YOUR-MAX-QUEUE-LENGTH (Default is 8) `Since njams4-sdk-5.0.0`
 
 This property's default is 8 messages that will be stored in the internal queue before processing will be blocked or messages will be discarded, regarding to the set discard policy.
 
 `Since njams4-sdk-4.1.0`
 
-- njams.client.sdk.sharedcommunications=true/false (default is false)
+- njams.client.sdk.sharedcommunications=true/false (default is false) `Deprecated since njams4-sdk-5.0.0`
+- njams.sdk.sharedcommunications=true/false (default is false) `Since njams4-sdk-5.0.0`
 
 Before release 4.1.3 each `Njams` instance in the SDK had its own dedicated connection pool (senders and receivers) for communicating with the server. Since 4.1.3 this settings controls whether `Njams` instances continue to have their own pool (default, i.e., false), or if a single, global pool shall be shared across all `Njams` instances (true). 
 
@@ -303,7 +312,8 @@ This option is disabled (false) by default, i.e., a dedicated communication pool
 
 `Since njams4-sdk-4.1.3`
 
-- njams.client.sdk.disable.secure.processing=true/false (default is false)
+- njams.client.sdk.disable.secure.processing=true/false (default is false) `Deprecated since njams4-sdk-5.0.0`
+- njams.sdk.disable.secure.processing=true/false (default is false) `Since njams4-sdk-5.0.0`
 
 This disables the request for XML lib to do only secure processing. Setting this to true could be helpful if there is an old XML Lib in the project, which does not support the secure processing feature and throws an error when requesting to do so.
 
@@ -316,11 +326,27 @@ Setting the mode to NON_PERSISTENT does not use persistence in JMS provider.
 
 `Since njams4-sdk-4.2.0`
 
-- njams.client.sdk.disable.startdata=true/false (default is false)
+- njams.client.sdk.disable.startdata=true/false (default is false) `Deprecated since njams4-sdk-5.0.0`
+- njams.sdk.disable.startdata=true/false (default is false) `Since njams4-sdk-5.0.0`
 
 If set to true, this option globally disables collecting job start-data. Note that collecting start-data is required when using nJAMS replay functionality.
+This option is deprecated since it cancels controlling start-data recording in nJAMS server 6 and later.
+Find option `njams.sdk.bootstrap.recording` as replacement.
 
-`Since njams4-sdk-4.2.3`
+`Since njams4-sdk-4.2.3` `Deprecated since njams4-sdk-5.0.0`
+
+- njams.sdk.bootstrap.recording=true/false (default is true)
+
+This is a one-time setting that is only used when bootstrapping a new nJAMS client instance. It is used for setting the initial default value for client- (engine-) wide recording of start-data. Once a configuration for a client has been created, this setting has no more effect.
+Set this option to false to initially disable recording of start-data.
+
+`Since njams4-sdk-5.0.0`
+
+- njams.sdk.containerMode=true/false (default is true)
+
+Since version 5.0 nJAMS SDK supports container setups where multiple identical nodes (with nJAMS clients) run in a load-balancing setup. In such environments some client commands like for example replaying a process instance must only be executed by a single node. Such commands require a previous handshake before the actual command can executed by a client, which induces some overhead. However, this overhead only applies to certain commands which are usually not very frequent. With this setting, you can disable the container mode (by setting to false), provided that the client runs in a common single-node scenario.
+
+`Since njams4-sdk-5.0.0`
 
 # How can I use a custom ProcessModelLayouter? #
 If you don't want to use the default ProcessModelLayouter (SimpleProcessModelLayouter), you can do this:
