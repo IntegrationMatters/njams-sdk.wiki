@@ -104,11 +104,12 @@ This is the prefix of the commands topic, if it is different to the one that is 
 
 - **pref**.base.url=NJAMS-RECEIVER-URL (eg. http://localhost:8080/njams/)
 
-This is the url where nJAMS server is running
-.
-- **pref**.dataprovider.prefix.url=YOUR_DP_PREFIX (eg. Ddp1)
+This is the URL where nJAMS server is running
 
-This is the prefix of the Dataprovider you want to send you Events
+- **pref**.dataprovider.suffix=YOUR_DP_PREFIX (eg. dp1) `since njams4-sdk-5.0.0`
+- **pref**.dataprovider.prefix=YOUR_DP_PREFIX (eg. dp1) `deprecated`
+
+This is the path-suffix configured in the dataprovider you want to send your events
 
 - **pref**.ssl.certificate.file=CERTSIFICATE-FILE
 
