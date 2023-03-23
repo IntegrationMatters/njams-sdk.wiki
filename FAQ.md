@@ -106,8 +106,8 @@ This is the prefix of the commands topic, if it is different to the one that is 
 
 This is the URL where nJAMS server is running
 
-- **pref**.dataprovider.suffix=YOUR_DP_PREFIX (eg. dp1) `since njams4-sdk-5.0.0`
-- **pref**.dataprovider.prefix=YOUR_DP_PREFIX (eg. dp1) `deprecated`
+- **pref**.dataprovider.suffix=YOUR_DP_SUFFIX (eg. dp1) `since njams4-sdk-5.0.0`
+- **pref**.dataprovider.prefix=YOUR_DP_SUFFIX (eg. dp1) `deprecated`
 
 This is the path-suffix configured in the dataprovider you want to send your events
 
@@ -121,7 +121,7 @@ This is the full path to your certificate file to use for SSL
 The http sender uses a connection test for testing whether or not the expected http dataprovider
 is available. This test is supported since nJAMS 5.3.4. For older versions the test is tried once,
 and, if fails, it switches to a less reliable legacy fallback. However, the failing first attempt
-leads to an exception in nJAMS server logs which can be prevented by setting this property
+leads to an exception in nJAMS server logs which can be avoided by setting this property
 to `legacy`. This is a compatibility setting for old versions of nJAMS server and will be removed
 in future. The default uses the try-and-fallback mechanism as explained above.
 
