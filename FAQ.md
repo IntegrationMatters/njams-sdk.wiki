@@ -116,6 +116,15 @@ This is the path-suffix configured in the dataprovider you want to send your eve
 This is the full path to your certificate file to use for SSL
 `Since njams4-sdk-4.2.0`
 
+- **pref**.connection.test=legacy `since njams4-sdk-5.0.0; deprecated`
+
+The http sender uses a connection test for testing whether or not the expected http dataprovider
+is available. This test is supported since nJAMS 5.3.4. For older versions the test is tried once,
+and, if fails, it switches to a less reliable legacy fallback. However, the failing first attempt
+leads to an exception in nJAMS server logs which can be prevented by setting this property
+to `legacy`. This is a compatibility setting for old versions of nJAMS server and will be removed
+in future. The default uses the try-and-fallback mechanism as explained above.
+
 ## For Kafka:  `Since njams4-sdk-4.2.0`
 
 - njams.sdk.communication=KAFKA
