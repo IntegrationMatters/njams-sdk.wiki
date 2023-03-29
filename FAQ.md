@@ -100,6 +100,8 @@ This is the prefix of the commands topic, if it is different to the one that is 
 
 ## For HTTP/HTTPS: ##
 
+- njams.sdk.communication=HTTP|HTTPS Since `njams4-sdk-5.0.0` the HTTPS value is redundant, respectively HTTP is used for both cases. Before that, HTTPS had to be used for SSL encrypted connections.
+
 - njams.sdk.communication.http := **pref** is always the prefix of the properties key for http properties. This has to be prepended on each properties left-hand side if the properties should be handed over to an initial context factory.
 
 - **pref**.base.url=NJAMS-RECEIVER-URL (eg. http://localhost:8080/njams/)
