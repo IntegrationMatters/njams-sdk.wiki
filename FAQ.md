@@ -144,7 +144,7 @@ This is the prefix of the event, project, commands, and optional error topics. T
 
 The producer sending replies for processed commands will be closed if it has not been used for the specified time in milliseconds. The default is 30000.
 
-- **pref**.commandsTopic=COMMANDS_TOPIC `deprecated`
+- **pref**.commandsTopic=COMMANDS_TOPIC `removed in 5.0.0`
 
 Allows specifying a specific commands topic, overriding the default that is resolved from the `topicPrefix` setting. This option will be removed in a future release.
 
