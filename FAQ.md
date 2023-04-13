@@ -19,7 +19,7 @@ After that, you can call loadSettings() to get a settings object with the read p
 ## MemorySettingsProvider ##
 **NAME_OF_THE_SETTINGSPROVIDER** = "memory"
 
-This provider holds the properties just in memory. When you call configure(**fileProps**), they will be safed in the MemorySettingsProvider as settings. If you call loadSettings() afterwards, you will get them back as a Settings object. 
+This provider holds the properties just in memory. When you call configure(**fileProps**), they will be saved in the MemorySettingsProvider as settings. If you call loadSettings() afterwards, you will get them back as a Settings object. 
 ***
 **Attention**
 A client restart will result in loosing all settings.
@@ -359,6 +359,17 @@ Set this option to false to initially disable recording of start-data.
 Since version 5.0 nJAMS SDK supports container setups where multiple identical nodes (with nJAMS clients) run in a load-balancing setup. In such environments some client commands like for example replaying a process instance must only be executed by a single node. Such commands require a previous handshake before the actual command can executed by a client, which induces some overhead. However, this overhead only applies to certain commands which are usually not very frequent. With this setting, you can disable the container mode (by setting to false), provided that the client runs in a common single-node scenario.
 
 `Since njams4-sdk-5.0.0`
+
+- njams.sdk.payload.limit.mode=truncate|discard|none (default is none)
+- njams.sdk.payload.limit.size=<max. size in chars>
+
+These two parameters are used for limiting payload size for fields that allow large data like the trace-input/output or event-payload fields. If set
+to `truncate`, payloads exceeding the limit are truncated at the specified limit size. If set to `discard`, payloads are discarded completely when 
+exceeding the limit.  Any other value, in particular `none` disables limiting payloads, which is also the default behavior.
+When using mode truncate or discard, the size parameter must also be set for specifying the maximum payload size limit in characters.
+
+`Since njams4-sdk-5.0.0`
+
 
 # How can I use a custom ProcessModelLayouter? #
 If you don't want to use the default ProcessModelLayouter (SimpleProcessModelLayouter), you can do this:
