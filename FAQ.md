@@ -46,10 +46,10 @@ This provider uses Java properties for the settings.
 If you call configure(**fileProps**), nothing happens.
 If you call loadSettings(), the System.getProperties() properties will be used as properties for the Settings object.
 
-# Which settings can I set? #
+# Which settings can I use? #
 
 ## For Communication: ##
-- njams.sdk.communication=JMS|HTTP|HTTPS|CLOUD|KAFKA|YOUR-OWN-COMMUNICATION
+- njams.sdk.communication=JMS|HTTP|CLOUD|KAFKA|YOUR-OWN-COMMUNICATION|(HTTPS `deprecated since 5.0.0`)
 
 This property must be set for choosing between the communication types. For each of the previous types you have to use matching set of more properties:
 
@@ -98,9 +98,9 @@ This is the prefix of the event, command and error queue, and the commands topic
 
 This is the prefix of the commands topic, if it is different to the one that is set in **pref**.destination.
 
-## For HTTP/HTTPS: ##
+## For HTTP/HTTPS: `since 4.2.0`
 
-- njams.sdk.communication=HTTP|HTTPS Since `njams4-sdk-5.0.0` the HTTPS value is redundant, respectively HTTP is used for both cases. Before that, HTTPS had to be used for SSL encrypted connections.
+- njams.sdk.communication=HTTP|HTTPS Since `5.0.0` the HTTPS value is redundant, respectively HTTP is used for both cases. Before that, HTTPS had to be used for SSL encrypted connections.
 
 - njams.sdk.communication.http := **pref** is always the prefix of the properties key for http properties. This has to be prepended on each properties left-hand side if the properties should be handed over to an initial context factory.
 
@@ -108,7 +108,7 @@ This is the prefix of the commands topic, if it is different to the one that is 
 
 This is the URL where nJAMS server is running
 
-- **pref**.dataprovider.suffix=YOUR_DP_SUFFIX (eg. dp1) `since njams4-sdk-5.0.0`
+- **pref**.dataprovider.suffix=YOUR_DP_SUFFIX (eg. dp1) `since 5.0.0`
 - **pref**.dataprovider.prefix=YOUR_DP_SUFFIX (eg. dp1) `deprecated`
 
 This is the path-suffix configured in the dataprovider you want to send your events
@@ -116,9 +116,8 @@ This is the path-suffix configured in the dataprovider you want to send your eve
 - **pref**.ssl.certificate.file=CERTSIFICATE-FILE
 
 This is the full path to your certificate file to use for SSL
-`Since njams4-sdk-4.2.0`
 
-- **pref**.connection.test=legacy `since njams4-sdk-5.0.0; deprecated`
+- **pref**.connection.test=legacy `since 5.0.0; deprecated`
 
 The http sender uses a connection test for testing whether or not the expected http dataprovider
 is available. This test is supported since nJAMS 5.3.4. For older versions the test is tried once,
@@ -127,7 +126,7 @@ leads to an exception in nJAMS server logs which can be avoided by setting this 
 to `legacy`. This is a compatibility setting for old versions of nJAMS server and will be removed
 in future. The default uses the try-and-fallback mechanism as explained above.
 
-## For Kafka:  `Since njams4-sdk-4.2.0`
+## For Kafka:  `since 4.2.0`
 
 - njams.sdk.communication=KAFKA
 
@@ -147,12 +146,11 @@ The producer sending replies for processed commands will be closed if it has not
 
 - **pref**.commandsTopic=COMMANDS_TOPIC `deprecated`
 
-`Deprecated`: This option will be removed in a future release.
-Allows specifying a specific commands topic, overriding the default that is resolved from the `topicPrefix` setting.
+Allows specifying a specific commands topic, overriding the default that is resolved from the `topicPrefix` setting. This option will be removed in a future release.
 
-- **pref**.largeMessageMode=discard|split `since njams4-sdk-4.2.2; deprecated`
+- **pref**.largeMessageMode=discard|split `since 4.2.2` `removed in 5.0.0`
 
-`Deprecated`: This option is only for supporting nJAMS server 5.2.0 and 5.2.1 and will be removed in a future release.
+`removed`: This option is only for supporting nJAMS server 5.2.0 and 5.2.1 and has been removed in release 5.0.0.
 How to treat messages larger than the maximum size supported by Kafka. With the default value `split` large messages are split into chunks before sending to Kafka. This option requires nJAMS server 5.2.2 or later. The `discard` option is only for using nJAMS server 5.2.0 or 5.2.1 that do not support split Kafka messages. With this option, the SDK will discard messages that are too large for being transported via Kafka.
 
 - **pref**.client.*
@@ -188,18 +186,18 @@ would be used instead of **PATH-TO-YOUR-PARENT**.
 
 ## For optional parameters: ##
 
-- njams.client.sdk.flushsize=YOUR-FLUSHSIZE (Default is 5242880 (in bytes)) `Deprecated since njams4-sdk-5.0.0`
-- njams.sdk.flushsize=YOUR-FLUSHSIZE (Default is 5242880 (in bytes)) `Since njams4-sdk-5.0.0`
+- njams.client.sdk.flushsize=YOUR-FLUSHSIZE (Default is 5242880 (in bytes)) `deprecated since 5.0.0`
+- njams.sdk.flushsize=YOUR-FLUSHSIZE (Default is 5242880 (in bytes)) `since 5.0.0`
 
 This property is a flush criterium with a default of 5mb. If the flush size of the logmessage exceedes this threshold, the message will be flushed.
 
-- njams.client.sdk.flush_interval=YOUR-FLUSH-INTERVAL(Default is 30 (in seconds)) `Deprecated since njams4-sdk-5.0.0`
-- njams.sdk.flush_interval=YOUR-FLUSH-INTERVAL(Default is 30 (in seconds)) `Since njams4-sdk-5.0.0`
+- njams.client.sdk.flush_interval=YOUR-FLUSH-INTERVAL(Default is 30 (in seconds)) `deprecated since 5.0.0`
+- njams.sdk.flush_interval=YOUR-FLUSH-INTERVAL(Default is 30 (in seconds)) `since 5.0.0`
 
 This property is a flush criterium with a default of 30s. If no logmessage has been sent in the last 30 seconds, the logmessage will be flushed now.
 
-- njams.client.sdk.discardpolicy=none|onconnectionloss|discard (Default is none) `Deprecated since njams4-sdk-5.0.0`
-- njams.sdk.discardpolicy=none|onconnectionloss|discard (Default is none) `Since njams4-sdk-5.0.0`
+- njams.client.sdk.discardpolicy=none|onconnectionloss|discard (Default is none) `deprecated since 5.0.0`
+- njams.sdk.discardpolicy=none|onconnectionloss|discard (Default is none) `since 5.0.0`
 
 This property decides what to do with a logmessage that couldn't be delivered (because of connection loss, full queue, etc.) 
 
@@ -207,76 +205,63 @@ This property decides what to do with a logmessage that couldn't be delivered (b
 
 This property's default is 8 sender threads as maximum threads that can be used. This means if there are more messages to handle than there are sender threads at the moment and the threshold hasn't exceeded, a new thread will be started. If the thread isn't in use for (look below njams.client.sdk.senderthreadidletime), the thread will be removed.
 
-- njams.client.sdk.minqueuelength=YOUR-MINIMUM-QUEUELENGTH (Default is 1) `removed in njams4-sdk-4.1.0` (Use njams.client.sdk.minsenderthreads instead)
+- njams.client.sdk.minqueuelength=YOUR-MINIMUM-QUEUELENGTH (Default is 1) `since 4.0.4` `removed in 4.1.0` (Use njams.client.sdk.minsenderthreads instead)
 
 This property's default is 1 sender thread as core thread (that means it can't be closed even if its idle time has been exceeded) that can send project and log messages to the server.
 
-`Since njams4-sdk-4.0.4`
-
-- njams.client.sdk.senderthreadidletime=YOUR-SENDER-THREAD-IDLE-TIME (in ms) (Default is 10000) `Deprecated since njams4-sdk-5.0.0`
-- njams.sdk.senderthreadidletime=YOUR-SENDER-THREAD-IDLE-TIME (in ms) (Default is 10000) `Since njams4-sdk-5.0.0`
+- njams.client.sdk.senderthreadidletime=YOUR-SENDER-THREAD-IDLE-TIME (in ms) (Default is 10000) `since 4.0.4` `deprecated since 5.0.0`
+- njams.sdk.senderthreadidletime=YOUR-SENDER-THREAD-IDLE-TIME (in ms) (Default is 10000) `since 5.0.0`
 
 This property's default is 10000 (ms) that means that idle sender threads that haven't send any message in the last 10 seconds and are not core threads will be removed.
 
-`Since njams4-sdk-4.0.4`
 
-- njams.sdk.logAllErrors=true/false (Default is false)
+- njams.sdk.logAllErrors=true/false (Default is false) `since 4.0.12`
 
 When this settings is false (default) nJAMS creates error events only for error situations that are not handled by the execution engine. If set to true, nJAMS will also create error events for errors that are handled.
-Since njams4-sdk-4.0.12
 
-- njams.sdk.datamasking.enabled=true/false (Default is true)
+- njams.sdk.datamasking.enabled=true/false (Default is true) `since 4.0.16`
 
 When this setting is true (default) nJAMS enables dataMasking. When false, DataMasking is disabled for the regexes defined in the properties AND in the config.json.
 
-`Since njams4-sdk-4.0.16`
 
-- njams.sdk.datamasking.regex.YOUR-NAME-FOR-A-REGEX = YOUR-REGEX
+- njams.sdk.datamasking.regex.YOUR-NAME-FOR-A-REGEX=YOUR-REGEX `since 4.0.16`
 
 You can define multiple datamasking regex key-value pairs. Always use the prefix "njams.sdk.datamasking.regex." for the regexes that should be used for pattern matching to find data that you want to be masked.
 
 E.g. "njams.sdk.datamasking.regex.maskAll = .*" would mask all data that is described in "How can I use Datamasking feature and which values are masked by that?", or "njams.sdk.datamasking.regex.maskPasswords = password: .*" would mask every occurrence of a string that looks like this: "password: <AnythingCanStandHere" and would result in a string that looks like this "*******************", if njams.sdk.datamasking.enabled=true.
 
-`Since njams4-sdk-4.0.16`
 
-- njams.client.sdk.deprecatedsubprocesspathfield=true/false (default is false) `Deprecated since njams4-sdk-5.0.0`
-- njams.sdk.deprecatedsubprocesspathfield=true/false (default is false) `Since njams4-sdk-5.0.0`
+- njams.client.sdk.deprecatedsubprocesspathfield=true/false (default is false) `since 4.1.0` `removed in 5.0.0`
 
 This settings must to be set to true when the client sends data to an nJAMS server with version less than 5.1.0. It should be removed (or set to false) when server 5.1.0 or later is used. It is a compatibility setting for changed message format that is supported since nJAMS server 5.1.
 
-`Since njams4-sdk-4.1.0`
 
-- njams.sdk.subagent.enabled=true/false (default is true)
+- njams.sdk.subagent.enabled=true/false (default is true) `since 4.1.0`
 
 Enables the Argos subagent component provided that the actual client implements that feature. If not implemented, this setting has no effect.
 
-`Since njams4-sdk-4.1.0`
 
-- njams.sdk.subagent.host=AGENT-HOST-NAME-OR-IP (default is localhost)
+- njams.sdk.subagent.host=AGENT-HOST-NAME-OR-IP (default is localhost) `since 4.1.0`
 
 Specify the host name or IP address of an nJAMS agent instance to that the Argos subagent in the SDK should send its collected metrics. This setting has no effect if the Argos subagent is disabled.
 
-`Since njams4-sdk-4.1.0`
 
-- njams.sdk.subagent.port=AGENT-PORT (default is 6450)
+- njams.sdk.subagent.port=AGENT-PORT (default is 6450) `since 4.1.0`
 
 Specify the port number of an nJAMS agent instance to that the Argos subagent in the SDK should send its collected metrics. This setting has no effect if the Argos subagent is disabled.
 
-`Since njams4-sdk-4.1.0`
 
-- njams.sdk.truncateActivitiesLimit=NUMBER-Of-ACTIVITIES
+- njams.sdk.truncateActivitiesLimit=NUMBER-Of-ACTIVITIES `since 4.1.0`
 
 When setting this option to a positive number, the nJAMS client will stop sending detailed activity- and transition information to the server once that number of activities has been reached. The client will however continue sending job status- and event information. In nJAMS server you will not see transitions between activities for such job instances.
-
 This option goes along with the according setting in nJAMS server. But when using different settings here and in the server, the smaller value (greater than 0) will take effect.
 
 Requires nJAMS server 5.1 or later to work properly.
 
 This option is disabled by default.
 
-`Since njams4-sdk-4.1.0`
 
-- njams.sdk.truncateOnSuccess=true/false (default is false)
+- njams.sdk.truncateOnSuccess=true/false (default is false) `since 4.1.0`
 
 When this setting is enabled (true), the nJAMS client will not send detailed activity- and transition information for job instances that completed successfully. The client will however send job status- and event information. Job instances completing with any other status than success are not affected by this setting. In nJAMS server you will not see transitions between activities for such job instances. This setting has only limited effect on job instances that send more than a single message because it only affects the last message being sent.
 
@@ -286,31 +271,26 @@ Requires nJAMS server 5.1 or later to work properly.
 
 This option is disabled by default (false).
 
-`Since njams4-sdk-4.1.0`
-
-- njams.client.sdk.minsenderthreads=YOUR-MINIMUM-SENDERTHREADS (Default is 1) `Deprecated since njams4-sdk-5.0.0`
-- njams.sdk.minsenderthreads=YOUR-MINIMUM-SENDERTHREADS (Default is 1) `Since njams4-sdk-5.0.0`
+- njams.client.sdk.minsenderthreads=YOUR-MINIMUM-SENDERTHREADS (Default is 1) `since 4.1.0` `deprecated since 5.0.0`
+- njams.sdk.minsenderthreads=YOUR-MINIMUM-SENDERTHREADS (Default is 1) `since 5.0.0`
 
 This property's default is 1 sender thread as core thread (that means it can't be closed even if its idle time has been exceeded) that can send project and log messages to the server.
 
-`Since njams4-sdk-4.1.0`
 
-- njams.client.sdk.maxsenderthreads=YOUR-MAXIMUM-SENDERTHREADS (Default is 8) `Deprecated since njams4-sdk-5.0.0`
-- njams.sdk.maxsenderthreads=YOUR-MAXIMUM-SENDERTHREADS (Default is 8) `Since njams4-sdk-5.0.0`
+- njams.client.sdk.maxsenderthreads=YOUR-MAXIMUM-SENDERTHREADS (Default is 8) `since 4.1.0` `deprecated since 5.0.0`
+- njams.sdk.maxsenderthreads=YOUR-MAXIMUM-SENDERTHREADS (Default is 8) `since 5.0.0`
 
 This property's default is 8 sender threads as maximum threads that can be used. This means if there are more messages to handle than there are current sender threads and there are less than YOUR-MAXIMUM-SENDERTHREADS, a new thread will be started. If the thread isn't in use for (look at njams.client.sdk.senderthreadidletime), the thread will be removed.
 
-`Since njams4-sdk-4.1.0`
 
-- njams.client.sdk.maxqueuelength=YOUR-MAX-QUEUE-LENGTH (Default is 8) `Deprecated since njams4-sdk-5.0.0`
-- njams.sdk.maxqueuelength=YOUR-MAX-QUEUE-LENGTH (Default is 8) `Since njams4-sdk-5.0.0`
+- njams.client.sdk.maxqueuelength=YOUR-MAX-QUEUE-LENGTH (Default is 8) `since 4.1.0` `deprecated since 5.0.0`
+- njams.sdk.maxqueuelength=YOUR-MAX-QUEUE-LENGTH (Default is 8) `since 5.0.0`
 
 This property's default is 8 messages that will be stored in the internal queue before processing will be blocked or messages will be discarded, regarding to the set discard policy.
 
-`Since njams4-sdk-4.1.0`
 
-- njams.client.sdk.sharedcommunications=true/false (default is false) `Deprecated since njams4-sdk-5.0.0`
-- njams.sdk.sharedcommunications=true/false (default is false) `Since njams4-sdk-5.0.0`
+- njams.client.sdk.sharedcommunications=true/false (default is false) `since 4.1.3` `deprecated since 5.0.0`
+- njams.sdk.sharedcommunications=true/false (default is false) `since 5.0.0`
 
 Before release 4.1.3 each `Njams` instance in the SDK had its own dedicated connection pool (senders and receivers) for communicating with the server. Since 4.1.3 this settings controls whether `Njams` instances continue to have their own pool (default, i.e., false), or if a single, global pool shall be shared across all `Njams` instances (true). 
 
@@ -322,53 +302,44 @@ This setting has no meaning for client implementations that create just a single
 
 This option is disabled (false) by default, i.e., a dedicated communication pool is created for each `Njams` instance.
 
-`Since njams4-sdk-4.1.3`
 
-- njams.client.sdk.disable.secure.processing=true/false (default is false) `Deprecated since njams4-sdk-5.0.0`
-- njams.sdk.disable.secure.processing=true/false (default is false) `Since njams4-sdk-5.0.0`
+- njams.client.sdk.disable.secure.processing=true/false (default is false) `since 4.2.0` `deprecated since 5.0.0`
+- njams.sdk.disable.secure.processing=true/false (default is false) `since 5.0.0`
 
 This disables the request for XML lib to do only secure processing. Setting this to true could be helpful if there is an old XML Lib in the project, which does not support the secure processing feature and throws an error when requesting to do so.
 
-`Since njams4-sdk-4.2.0`
 
-- njams.sdk.communication.jms.delivery.mode=PERSISTENT/NON_PERSISTENT (default is PERSISTENT)
+- njams.sdk.communication.jms.delivery.mode=PERSISTENT/NON_PERSISTENT (default is PERSISTENT) `since 4.2.0`
 
 Setting the mode to NON_PERSISTENT does not use persistence in JMS provider. 
 **Attention:** This can lead to data loss on JMS provider and create inconstistent data in nJAMS when for example a process is sent in 2 parts and one part is lost because of the non persistent flag. Use this feature only when you can accept this.
 
-`Since njams4-sdk-4.2.0`
 
-- njams.client.sdk.disable.startdata=true/false (default is false) `Deprecated since njams4-sdk-5.0.0`
-- njams.sdk.disable.startdata=true/false (default is false) `Since njams4-sdk-5.0.0`
+- njams.client.sdk.disable.startdata=true/false (default is false) `since 4.2.3` `deprecated since 5.0.0`
+- njams.sdk.disable.startdata=true/false (default is false) `since 5.0.0`
 
 If set to true, this option globally disables collecting job start-data. Note that collecting start-data is required when using nJAMS replay functionality.
 This option is deprecated since it cancels controlling start-data recording in nJAMS server 6 and later.
 Find option `njams.sdk.bootstrap.recording` as replacement.
 
-`Since njams4-sdk-4.2.3` `Deprecated since njams4-sdk-5.0.0`
 
-- njams.sdk.bootstrap.recording=true/false (default is true)
+- njams.sdk.bootstrap.recording=true/false (default is true) `since 5.0.0`
 
 This is a one-time setting that is only used when bootstrapping a new nJAMS client instance. It is used for setting the initial default value for client- (engine-) wide recording of start-data. Once a configuration for a client has been created, this setting has no more effect.
 Set this option to false to initially disable recording of start-data.
 
-`Since njams4-sdk-5.0.0`
-
-- njams.sdk.containerMode=true/false (default is true)
+- njams.sdk.containerMode=true/false (default is true) `since 5.0.0`
 
 Since version 5.0 nJAMS SDK supports container setups where multiple identical nodes (with nJAMS clients) run in a load-balancing setup. In such environments some client commands like for example replaying a process instance must only be executed by a single node. Such commands require a previous handshake before the actual command can executed by a client, which induces some overhead. However, this overhead only applies to certain commands which are usually not very frequent. With this setting, you can disable the container mode (by setting to false), provided that the client runs in a common single-node scenario.
 
-`Since njams4-sdk-5.0.0`
 
-- njams.sdk.payload.limit.mode=truncate|discard|none (default is none)
+- njams.sdk.payload.limit.mode=truncate|discard|none (default is none) `since 5.0.0`
 - njams.sdk.payload.limit.size=<max. size in chars>
 
 These two parameters are used for limiting payload size for fields that allow large data like the trace-input/output or event-payload fields. If set
 to `truncate`, payloads exceeding the limit are truncated at the specified limit size. If set to `discard`, payloads are discarded completely when 
 exceeding the limit.  Any other value, in particular `none` disables limiting payloads, which is also the default behavior.
 When using mode truncate or discard, the size parameter must also be set for specifying the maximum payload size limit in characters.
-
-`Since njams4-sdk-5.0.0`
 
 
 # How can I use a custom ProcessModelLayouter? #
