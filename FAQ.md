@@ -290,7 +290,7 @@ This property's default is 8 messages that will be stored in the internal queue 
 
 
 - njams.client.sdk.sharedcommunications=true/false (default is false) `since 4.1.3` `deprecated since 5.0.0`
-- njams.sdk.sharedcommunications=true/false (default is false) `since 5.0.0`
+- njams.sdk.communication.shared=true/false (default is false) `since 5.0.0`
 
 Before release 4.1.3 each `Njams` instance in the SDK had its own dedicated connection pool (senders and receivers) for communicating with the server. Since 4.1.3 this settings controls whether `Njams` instances continue to have their own pool (default, i.e., false), or if a single, global pool shall be shared across all `Njams` instances (true). 
 
@@ -328,7 +328,7 @@ Find option `njams.sdk.bootstrap.recording` as replacement.
 This is a one-time setting that is only used when bootstrapping a new nJAMS client instance. It is used for setting the initial default value for client- (engine-) wide recording of start-data. Once a configuration for a client has been created, this setting has no more effect.
 Set this option to false to initially disable recording of start-data.
 
-- njams.sdk.containerMode=true/false (default is true) `since 5.0.0`
+- njams.sdk.communication.containerMode=true/false (default is true) `since 5.0.0`
 
 Since version 5.0 nJAMS SDK supports container setups where multiple identical nodes (with nJAMS clients) run in a load-balancing setup. In such environments some client commands like for example replaying a process instance must only be executed by a single node. Such commands require a previous handshake before the actual command can executed by a client, which induces some overhead. However, this overhead only applies to certain commands which are usually not very frequent. With this setting, you can disable the container mode (by setting to false), provided that the client runs in a common single-node scenario.
 
