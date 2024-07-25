@@ -113,10 +113,6 @@ This is the URL where nJAMS server is running
 
 This is the path-suffix configured in the dataprovider you want to send your events
 
-- **pref**.ssl.certificate.file=CERTSIFICATE-FILE
-
-This is the full path to your certificate file to use for SSL
-
 - **pref**.connection.test=legacy `since 5.0.0; deprecated`
 
 The http sender uses a connection test for testing whether or not the expected http dataprovider
@@ -125,6 +121,70 @@ and, if fails, it switches to a less reliable legacy fallback. However, the fail
 leads to an exception in nJAMS server logs which can be avoided by setting this property
 to `legacy`. This is a compatibility setting for old versions of nJAMS server and will be removed
 in future. The default uses the try-and-fallback mechanism as explained above.
+
+- **pref**.user=NJAMS_USER `since 5.0.0`
+
+User name if nJAMS server requires authentication for the ingest service. The used account must 
+have the _ingest-service_ system privilege.
+
+- **pref**.password=NJAMS_USER_PWD `since 5.0.0`
+
+The password for authenticating the nJAMS user.
+
+- **pref**.proxy.host=PROXY_ADDRESS `since 5.0.0`
+
+If using a proxy, specify its host name or IP address
+
+- **pref**.proxy.port=PROXY_PORT `since 5.0.0`
+
+If using a proxy, specify its port.
+
+- **pref**.proxy.user=PROXY_USER `since 5.0.0`
+
+If using a proxy that requires authentication, specify the according user name.
+
+- **pref**.proxy.password=PROXY_USER_PWD `since 5.0.0`
+
+If using a proxy that requires authentication, specify the according user's password.
+
+- **pref**.ssl.certificate.file=CERTSIFICATE-FILE
+
+This is the full path to your certificate file to use for SSL
+
+- **pref**.ssl.trustStore=TRUST_STORE_FILE `since 5.0.0`
+
+When using a truststore for SSL certificate, specify its full path.
+
+- **pref**.ssl.trustStoreType=TYPE `since 5.0.0`
+
+When using a truststore for SSL certificate, specify its format. Default is `jks`.
+
+- **pref**.ssl.trustStorePassword=TRUST_STORE_PWD `since 5.0.0`
+
+When using a truststore that requires a password for SSL certificate, specify with this property.
+
+- **pref**.ssl.keyStore=KEY_STORE_FILE `since 5.0.0`
+
+When using a keystore for SSL certificate, specify its full path.
+
+- **pref**.ssl.keyStoreType=TYPE `since 5.0.0`
+
+When using a keystore for SSL certificate, specify its format. Default is `jks`.
+
+- **pref**.ssl.keyStorePassword=KEY_STORE_PWD `since 5.0.0`
+
+When using a keystore that requires a password for SSL certificate, specify with this property.
+
+- **pref**.ssl.unsafe.disableHostnameVerification=true/false `since 5.0.0`
+
+When this property is set to `true`, host name verification is disabled when verifying the given certificate.
+Disabling host name verification is an **unsafe operation** since it reduces security. Default is `false`.
+ 
+- **pref**.ssl.unsafe.trustAllCertificates=true/false `since 5.0.0`
+
+When this property is set to `true`, certificate are not verified for validity.
+Trusting all certificates is an **unsafe operation** since it reduces security. Default is `false`.
+
 
 ## For Kafka:  `since 4.2.0`
 
