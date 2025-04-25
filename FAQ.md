@@ -49,36 +49,44 @@ If you call loadSettings(), the System.getProperties() properties will be used a
 # Which settings can I use? #
 
 ## For Communication: ##
-- njams.sdk.communication=JMS|HTTP|CLOUD|KAFKA|YOUR-OWN-COMMUNICATION|(HTTPS `deprecated since 5.0.0`)
+- njams.sdk.communication=JMS|HTTP|CLOUD|KAFKA|YOUR-OWN-COMMUNICATION (HTTPS `deprecated since 5.0.0`)
 
 This property must be set for choosing between the communication types. For each of the previous types you have to use matching set of more properties:
+
+-njams.sdk.communication.maxMessageSize=BYTES `since 5.0.3`
+
+Setting this property allows limiting the message size for each message being sent to nJAMS server. Use this option if your messaging middleware limits the maximum message size. Set to the number of bytes that are allowed by you middleware. Note that this setting is only applied to message bodies. Each message also comes with some headers/properties that need to be taken into account, according to the limits of your messaging middleware. Disabling this option (by setting to 0 or less) is beneficial if you are sure, that the messages sent by the client will never exceed your environments maximum. In case of Kafka, Kafka's producer client property `max.request.size` is also respected, i.e., the smaller value is used. Default is 0 (except for Kafka) and the minimum is 10,240 bytes.
+
 
 ## For JMS ##
 
 - njams.sdk.communication.jms := **pref** is always the prefix of the properties key for jms properties. This has to be prepended on each properties left-hand side if the properties should be handed over to an initial context factory.
 
-### Example for JMS (EMS&trade; by Tibco): ###
-
 - njams.sdk.communication=JMS
 
-- **pref**.java.naming.factory.initial=com.tibco.tibjms.naming.TibjmsInitialContextFactory
+- **pref**.java.naming.factory.initial=
 
-This is used to know for the classloader which InitialContextFactory to load.
+The initial context factory's class that is used for setting up the JNDI connection.
 
-- **pref**.java.naming.security.principal=foo
+- **pref**.java.naming.security.principal=
 This is the username for JNDI
 
-- **pref**.java.naming.security.credentials=bar
+- **pref**.java.naming.security.credentials=
 
 This is the password for JNDI
 
-- **pref**.java.naming.provider.url=tibjmsnaming://foobarDest01:7222
+- **pref**.java.naming.provider.url=
 
-This is the provider url where the JMS provider is installed.
+This is the URL to use for accessing the naming provider.
 
-- **pref**.connectionFactory=ConnectionFactory
+- **pref**.connectionFactory=
 
-This is for determining which ConnectionFactory to use, in this case its the interface "ConnectionFactory"
+This is for determining which JMS ConnectionFactory to use. The value is used for looking up a ConnectionFactory in the configured JNDI context.
+Starting with 5.0.3, the usage of this property has changed. This property is now used for a two-step lookup. In the first step, it's used for finding a SDK internal JmsFactory that implements creating required JMS functionality. Only when no such factory was found, the configured value is used for JNDI lookup as before. The JmsFactory lookup allows implementing connection factories without using JNDI.
+
+- **pref**.jmsFactory `since 5.0.3`
+
+This property serves the same purpose as connectionFactory but without falling back to a JNDI lookup. This property only needs to be used if the selected JmsFactory implementation also relies on the connectionFactory setting, i.e., when the selected JmsFactory is a JNDI variant. This property is usually not used!
 
 - **pref**.username=foo
 
@@ -88,19 +96,26 @@ This is the username for JMS
 
 This is the password for JMS
 
-- **pref**.destination=ems.for.njams
+- **pref**.destination=
 
-This is the prefix of the event, command and error queue, and the commands topic.
+This is the common prefix for the queues, and topics used.
 
 **Optional**
 
-- **pref**.destination.commands=ems2.for.njams
+- **pref**.destination.commands=
 
-This is the prefix of the commands topic, if it is different to the one that is set in **pref**.destination.
+This is the name of the commands topic to use, if it is different from the one that is resolved by the common **pref**.destination setting.
+
+- **pref**.supportsMessageSelector=true/false `since 5.0.3`
+
+This property specifies whether the JMS implementation support message selectors (default) or not.
+The default is true since this is actually JMS standard, and it's always preferable to use message selectors if available.
+If set to false a workaround implementation is used that requires an additional queue with suffix `.project`.
+    
 
 ## For HTTP/HTTPS: `since 4.2.0`
 
-- njams.sdk.communication=HTTP|HTTPS Since `5.0.0` the HTTPS value is redundant, respectively HTTP is used for both cases. Before that, HTTPS had to be used for SSL encrypted connections.
+- njams.sdk.communication=HTTP|HTTPS Since `5.0.0` the HTTPS value is redundant and deprecated, respectively HTTP is used for both cases. Before that, HTTPS had to be used for SSL encrypted connections.
 
 - njams.sdk.communication.http := **pref** is always the prefix of the properties key for http properties. This has to be prepended on each properties left-hand side if the properties should be handed over to an initial context factory.
 
@@ -185,6 +200,9 @@ Disabling host name verification is an **unsafe operation** since it reduces sec
 When this property is set to `true`, certificate are not verified for validity.
 Trusting all certificates is an **unsafe operation** since it reduces security. Default is `false`.
 
+- **pref**.compression.enabled=true/false `since 5.0.3`
+
+Setting this property to true enables ZIP compression for http messages bodies. The default is false since this feature requires additional resources (CPU) when active.
 
 ## For Kafka:  `since 4.2.0`
 
