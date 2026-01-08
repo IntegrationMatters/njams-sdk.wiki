@@ -53,14 +53,14 @@ If you call loadSettings(), the System.getProperties() properties will be used a
 
 This property must be set for choosing between the communication types. For each of the previous types you have to use matching set of more properties:
 
--njams.sdk.communication.maxMessageSize=BYTES `since 5.0.3`
+- njams.sdk.communication.maxMessageSize=BYTES `since 5.0.3`
 
-Setting this property allows limiting the message size for each message being sent to nJAMS server. Use this option if your messaging middleware limits the maximum message size. Set to the number of bytes that are allowed by you middleware. Note that this setting is only applied to message bodies. Each message also comes with some headers/properties that need to be taken into account, according to the limits of your messaging middleware. Disabling this option (by setting to 0 or less) is beneficial if you are sure, that the messages sent by the client will never exceed your environments maximum. In case of Kafka, Kafka's producer client property `max.request.size` is also respected, i.e., the smaller value is used. Default is 0 (except for Kafka) and the minimum is 10,240 bytes.
+Setting this property allows limiting the message size for each message being sent to nJAMS server. Use this option if your messaging middleware limits the maximum message size. Set to the number of bytes that are allowed by you middleware. Note that this setting is only applied to message bodies. Each message also comes with some headers/properties that need to be taken into account, according to the limits of your messaging middleware. Disabling this option (by setting to 0 or less) is beneficial if you are sure, that the messages sent by the client will never exceed your environments maximum. In case of Kafka, Kafka's producer client property `max.request.size` is also respected, i.e., the smaller value is used. Default is 0 (except for Kafka) and the minimum is 10,240 bytes. Requires nJAMS server 6.1.2 or later for transport other than Kafka.
 
 
 ## For JMS ##
 
-- njams.sdk.communication.jms := **pref** is always the prefix of the properties key for jms properties. This has to be prepended on each properties left-hand side if the properties should be handed over to an initial context factory.
+- njams.sdk.communication.jms := **pref** is always the prefix of the properties key for JMS properties. This has to be prepended on each properties left-hand side if the properties should be handed over to an initial context factory.
 
 - njams.sdk.communication=JMS
 
